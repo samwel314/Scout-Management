@@ -1,0 +1,231 @@
+﻿
+:root {
+    --coptic-gold: #c9a66b;
+    --coptic-gold-light: #e2c895;
+    --coptic-red: #9e5148;
+    --coptic-blue: #536c85;
+    --coptic-green: #637d68;
+}
+
+/* =========================
+   Coptic Group Branding
+========================= */
+
+.sidebar-brand {
+    position: relative;
+    min-height: 112px;
+    padding: 20px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(201,166,107,.2);
+    background: linear-gradient( 135deg, rgba(201,166,107,.07), transparent 65% );
+}
+
+.brand-emblem {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--coptic-gold);
+    border-radius: 50%;
+    color: var(--coptic-gold-light);
+}
+
+    .brand-emblem::before,
+    .brand-emblem::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid rgba(201,166,107,.45);
+        transform: rotate(45deg);
+    }
+
+    .brand-emblem::after {
+        transform: rotate(0deg);
+    }
+
+.emblem-cross {
+    position: relative;
+    z-index: 1;
+    font-size: 25px;
+    line-height: 1;
+    color: var(--coptic-gold-light);
+}
+
+.brand-info {
+    min-width: 0;
+}
+
+.brand-overline {
+    display: block;
+    margin-bottom: 2px;
+    color: #c9b58e;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.brand-title {
+    margin: 0;
+    color: #f0dfbd;
+    font-family: 'Amiri', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.brand-subtitle {
+    display: block;
+    margin-top: 3px;
+    color: #c9b58e;
+    font-family: 'Cairo', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================
+   Decorative Divider
+========================= */
+
+.sidebar-divider {
+    position: relative;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--coptic-gold);
+    font-size: 13px;
+}
+
+    .sidebar-divider::before,
+    .sidebar-divider::after {
+        content: "";
+        width: 34%;
+        height: 1px;
+        background: linear-gradient( to left, transparent, rgba(201,166,107,.65) );
+    }
+
+    .sidebar-divider::after {
+        background: linear-gradient( to right, transparent, rgba(201,166,107,.65) );
+    }
+
+    .sidebar-divider span {
+        padding: 0 10px;
+    }
+
+/* =========================
+   Sidebar Footer
+========================= */
+
+.sidebar-footer {
+    padding: 15px 16px 12px;
+    border-top: 1px solid rgba(201,166,107,.2);
+}
+
+.group-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid rgba(201,166,107,.15);
+    border-radius: 10px;
+    background: rgba(201,166,107,.06);
+}
+
+.group-info-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--coptic-gold-light);
+    background: rgba(201,166,107,.12);
+    font-size: 18px;
+}
+
+.group-info strong,
+.group-info span {
+    display: block;
+}
+
+.group-info strong {
+    color: #e4d6bc;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.group-info span {
+    margin-top: 3px;
+    color: #aeb9c7;
+    font-size: 10px;
+}
+
+.sidebar-version {
+    margin-top: 13px;
+    color: #8390a1;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   Active Navigation Accent
+========================= */
+
+.sidebar-nav .nav-link.active {
+    box-shadow: inset -3px 0 0 #9e5148;
+}
+
+    .sidebar-nav .nav-link.active i {
+        color: #7f4039;
+    }
+
+.topbar {
+    border-bottom-color: #e7e0d3;
+}
+
+.leader-avatar {
+    border: 1px solid #e6d4b5;
+}
+/* Elegant Sidebar Scrollbar */
+
+.sidebar-content {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(201, 166, 107, .35) transparent;
+    scrollbar-gutter: stable;
+}
+
+    .sidebar-content::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar-content::-webkit-scrollbar-track {
+        background: transparent;
+        margin-block: 8px;
+    }
+
+    .sidebar-content::-webkit-scrollbar-thumb {
+        background: rgba(201, 166, 107, .3);
+        border-radius: 20px;
+        border: none;
+    }
+
+        .sidebar-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(201, 166, 107, .65);
+        }
+
+/* Keep the sidebar visually clean */
+
+.sidebar {
+    overflow: hidden;
+}
+
+.sidebar-content {
+    min-height: 0;
+    overscroll-behavior: contain;
+}

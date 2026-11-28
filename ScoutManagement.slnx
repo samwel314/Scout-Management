@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ScoutManagement.Application/ScoutManagement.Application.csproj" />
+  <Project Path="ScoutManagement.Domain/ScoutManagement.Domain.csproj" />
+  <Project Path="ScoutManagement.Infrastructure/ScoutManagement.Infrastructure.csproj" />
+  <Project Path="ScoutManagement.Web/ScoutManagement.Web.csproj" />
+</Solution>
