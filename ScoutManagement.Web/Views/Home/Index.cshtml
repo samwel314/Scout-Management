@@ -1,8 +1,73 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "الرئيسية";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="home-landing">
+
+    <div class="landing-hero">
+
+        <div class="landing-image">
+            <img src="~/images/abadir-irene-icon.png"
+                 alt="أيقونة الشهيد أبادير وأخته الشهيدة إيرائي" />
+
+            <div class="image-caption">
+                <span>الشهيدان أبادير وإيرائي</span>
+                <span>شفيعَا المجموعة</span>
+            </div>
+        </div>
+
+        <div class="landing-content">
+
+            <div class="landing-emblem">
+                ✥
+            </div>
+
+            <span class="landing-overline">
+                مجموعة كشفية · أسيوط
+            </span>
+
+            <h1>
+                مجموعة الشهيد
+                <span>أبادير وأيريني</span>
+                الكشفية
+            </h1>
+
+            <div class="landing-divider">
+                <span>✥</span>
+            </div>
+
+            <p class="landing-motto">
+                معًا نبني جيلاً واعيًا لخدمة وطنه
+            </p>
+
+            <p class="landing-description">
+                نظام إدارة المجموعة الكشفية،
+                لتنظيم العمل ومتابعة القطاعات والأطفال
+                والاجتماعات والأنشطة.
+            </p>
+
+            <a asp-controller="Stages"
+               asp-action="Index"
+               class="landing-button">
+
+                <span>الدخول إلى إدارة المجموعة</span>
+                <i class="bi bi-arrow-left"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="landing-footer">
+
+        <span>الانتماء</span>
+        <i>✥</i>
+        <span>الخدمة</span>
+        <i>✥</i>
+        <span>الالتزام</span>
+
+    </div>
+
+</section>

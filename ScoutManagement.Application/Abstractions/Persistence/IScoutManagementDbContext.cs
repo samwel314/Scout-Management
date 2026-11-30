@@ -1,8 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ScoutManagement.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ScoutManagement.Application.Abstractions.Persistence
 {

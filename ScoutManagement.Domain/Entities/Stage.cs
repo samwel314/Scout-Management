@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ScoutManagement.Domain.Entities
+﻿namespace ScoutManagement.Domain.Entities
 {
     public sealed class Stage
     {

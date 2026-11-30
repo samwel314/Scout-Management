@@ -1,0 +1,139 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Application.Stages.DTOs
+@using ScoutManagement.Web.Models.Stages
+@using ScoutManagement.Web
+@model IReadOnlyList<StageDto>
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["SectorManagementTitle"];
+}
+<div id="sectorsPage"
+     class="container-fluid"
+     data-operation-failed="@Localizer["OperationFailed"]"
+     data-update-url-template="@Url.Action("Update", "Stages", new { id = "__id__" })">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-2">
+                @Localizer["SectorManagementTitle"]
+            </h3>
+
+            <p class="text-muted mb-0">
+                @Localizer["SectorManagementDescription"]
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#createSectorModal">
+
+            <i class="bi bi-plus-lg me-1"></i>
+            @Localizer["AddSector"]
+
+        </button>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table align-middle mb-0">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">@Localizer["SectorName"]</th>
+                            <th scope="col" class="text-center">
+                                @Localizer["Actions"]
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sectorsTableBody"
+                           data-edit-label="@Localizer["Edit"]">
+
+                        @if (Model.Count == 0)
+                        {
+                            <tr id="emptySectorsMessage">
+                                <td colspan="3" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i class="bi bi-diagram-3 fs-2 d-block mb-2"></i>
+                                        @Localizer["NoSectors"]
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @for (var i = 0; i < Model.Count; i++)
+                            {
+                                var sector = Model[i];
+
+                                <tr data-sector-id="@sector.Id"
+                                    data-sector-name="@sector.Name">
+
+                                    <td>@(i + 1)</td>
+
+                                    <td class="fw-semibold sector-name">
+                                        @sector.Name
+                                    </td>
+
+                                    <td class="text-center">
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary edit-sector-btn"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editSectorModal">
+
+                                            <i class="bi bi-pencil-square"></i>
+                                            @Localizer["Edit"]
+
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3"
+     style="z-index: 1090;">
+
+    <div id="appToast"
+         class="toast app-toast align-items-center border-0 position-relative"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+        <div class="toast-body text-center" id="appToastMessage"></div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="toast"
+                aria-label="@Localizer["Cancel"]">
+        </button>
+
+    </div>
+
+</div>@await Html.PartialAsync(
+    "_CreateModal",
+    new CreateStageRequest())
+
+@await Html.PartialAsync(
+    "_EditModal",
+    new UpdateStageRequest())

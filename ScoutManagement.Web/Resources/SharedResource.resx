@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+	</resheader>
+
+	<data name="SectorNameRequired" xml:space="preserve">
+    <value>اسم القطاع مطلوب.</value>
+  </data>
+	<data name="SectorNameMaxLength" xml:space="preserve">
+    <value>اسم القطاع يجب ألا يزيد عن 100 حرف.</value>
+  </data>
+	<data name="SectorNameArabicOnly" xml:space="preserve">
+    <value>اسم القطاع يجب أن يحتوي على حروف عربية فقط، مع مسافة واحدة بين الكلمات.</value>
+  </data>
+	<data name="SectorName" xml:space="preserve">
+    <value>اسم القطاع</value>
+  </data>
+
+	<data name="SectorCreated" xml:space="preserve">
+  <value>تم إضافة القطاع بنجاح.</value>
+</data>
+	<data name="SectorUpdated" xml:space="preserve">
+  <value>تم تعديل بيانات القطاع بنجاح.</value>
+</data>
+	<data name="SectorNotFound" xml:space="preserve">
+  <value>القطاع غير موجود.</value>
+</data>
+	<data name="SectorAlreadyExists" xml:space="preserve">
+  <value>يوجد قطاع بهذا الاسم بالفعل.</value>
+</data>
+	<data name="OperationFailed" xml:space="preserve">
+  <value>حدث خطأ أثناء تنفيذ العملية. حاول مرة أخرى.</value>
+</data>
+
+
+	<data name="SectorManagementTitle" xml:space="preserve">
+  <value>إدارة القطاعات</value>
+</data>
+	<data name="SectorManagementDescription" xml:space="preserve">
+  <value>إدارة القطاعات الكشفية ومتابعة بياناتها.</value>
+</data>
+	<data name="AddSector" xml:space="preserve">
+  <value>إضافة قطاع</value>
+</data>
+	<data name="EditSector" xml:space="preserve">
+  <value>تعديل القطاع</value>
+</data>
+	<data name="NoSectors" xml:space="preserve">
+  <value>لا توجد قطاعات مسجلة حتى الآن.</value>
+</data>
+	<data name="Actions" xml:space="preserve">
+  <value>الإجراءات</value>
+</data>
+	<data name="Edit" xml:space="preserve">
+  <value>تعديل</value>
+</data>
+	<data name="Save" xml:space="preserve">
+  <value>حفظ</value>
+</data>
+	<data name="Cancel" xml:space="preserve">
+  <value>إلغاء</value>
+</data>
+</root>

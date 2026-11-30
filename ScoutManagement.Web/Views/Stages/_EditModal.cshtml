@@ -1,0 +1,76 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Web.Models.Stages
+@using ScoutManagement.Web
+@model UpdateStageRequest
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="modal fade"
+     id="editSectorModal"
+     tabindex="-1"
+     aria-labelledby="editSectorModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title fw-bold" id="editSectorModalLabel">
+                    @Localizer["EditSector"] &ensp;
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="@Localizer["Cancel"]">
+                </button>
+
+            </div>
+
+            <form id="editSectorForm" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+
+                        <label asp-for="Name" class="form-label fw-semibold">
+                            @Localizer["SectorName"]
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               autocomplete="off" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        @Localizer["Cancel"]
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        @Localizer["Save"]
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

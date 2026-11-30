@@ -26,6 +26,8 @@
     <link rel="stylesheet"
           href="~/css/coptic-theme.css"
           asp-append-version="true" />
+
+
 </head>
 
 <body>
@@ -64,7 +66,13 @@
             <div class="sidebar-divider">
                 <span>✥</span>
             </div>
+@{
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
 
+    var isDashboardActive = currentController == "Home";
+    var isStagesActive = currentController == "Stages";
+}
             <!-- Navigation -->
             <div class="sidebar-content">
 
@@ -72,23 +80,25 @@
 
                 <nav class="sidebar-nav">
 
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="nav-link active">
-                        <i class="bi bi-grid-1x2-fill"></i>
-                        <span>لوحة التحكم</span>
-                    </a>
+         <a asp-controller="Home"
+   asp-action="Index"
+   class="nav-link @(isDashboardActive ? "active" : "")">
+
+    <i class="bi bi-grid-1x2-fill"></i>
+    <span>لوحة التحكم</span>
+</a>
 
                     <span class="nav-section-title">
                         إدارة المجموعة
                     </span>
 
-                    <a href="#" class="nav-link disabled"
-                       aria-disabled="true">
-                        <i class="bi bi-diagram-3"></i>
-                        <span>المراحل الكشفية</span>
-                        <small>قريباً</small>
-                    </a>
+     <a asp-controller="Stages"
+   asp-action="Index"
+   class="nav-link @(isStagesActive ? "active" : "")">
+
+    <i class="bi bi-diagram-3"></i>
+    <span>المراحل الكشفية</span>
+</a>
 
                     <a href="#" class="nav-link disabled"
                        aria-disabled="true">
@@ -210,7 +220,9 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     <script>
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
