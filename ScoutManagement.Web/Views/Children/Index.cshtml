@@ -1,0 +1,253 @@
+﻿@using ScoutManagement.Application.Children.DTOs
+@model IReadOnlyList<ChildListItemDto>
+
+@{
+    ViewData["Title"] = "المخدومين";
+    var stageId = (Guid)ViewBag.StageId;
+    var stageName = (string)ViewBag.StageName;
+    var search = ViewBag.Search as string;
+}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <a asp-controller="Stages"
+                   asp-action="Index"
+                   class="text-decoration-none text-muted">
+                    القطاعات
+                </a>
+
+                <i class="bi bi-chevron-left text-muted small"></i>
+
+                <span class="text-muted small">
+                    @stageName
+                </span>
+            </div>
+
+            <h4 class="fw-bold mb-1">
+                المخدومين
+            </h4>
+
+            <p class="text-muted mb-0">
+                عرض وإدارة مخدومي قطاع
+                <strong class="fw-bolder text-dark">@stageName</strong>
+            </p>
+        </div>
+
+        <div>
+            <button type="button"
+                    class="btn btn-primary"
+                    disabled
+                    title="سيتم تفعيل الإضافة في الخطوة التالية">
+
+                <i class="bi bi-plus-lg me-1"></i>
+                إضافة مخدوم
+
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Validation / Error Messages -->
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger" role="alert">
+            @foreach (var error in ViewData.ModelState.Values
+                .SelectMany(value => value.Errors))
+            {
+                <div>@error.ErrorMessage</div>
+            }
+        </div>
+    }
+
+    <!-- Children Card -->
+    <div class="card border-0 shadow-sm">
+
+        <!-- Card Header -->
+        <div class="card-header bg-white border-0 py-3">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                <div>
+                    <h6 class="fw-bold mb-1">
+                        قائمة المخدومين
+                    </h6>
+
+                    <span class="text-muted small">
+                        @Model.Count مخدوم
+                    </span>
+                </div>
+
+                <!-- Search -->
+                <form asp-controller="Children"
+                      asp-action="Index"
+                      method="get"
+                      class="d-flex gap-2">
+
+                    <input type="hidden"
+                           name="stageId"
+                           value="@stageId" />
+
+                    <div class="input-group" dir="rtl">
+
+                        <input type="search"
+                               name="search"
+                               value="@search"
+                               class="form-control bg-light border-end-0"
+                               placeholder="ابحث باسم المخدوم..."
+                               aria-label="البحث عن مخدوم" />
+
+                   
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-outline-primary">
+                        بحث
+                    </button>
+
+                    @if (!string.IsNullOrWhiteSpace(search))
+                    {
+                        <a asp-controller="Children"
+                           asp-action="Index"
+                           asp-route-stageId="@stageId"
+                           class="btn btn-outline-secondary"
+                           title="مسح البحث">
+
+                            <i class="bi bi-x-lg"></i>
+
+                        </a>
+                    }
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Children Table -->
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th class="text-muted fw-semibold"
+                            style="width: 70px;">
+                            #
+                        </th>
+
+                        <th class="text-muted fw-semibold">
+                            اسم المخدوم
+                        </th>
+
+                        <th class="text-muted fw-semibold">
+                            المرحلة الدراسية
+                        </th>
+
+                        <th class="text-muted fw-semibold text-center">
+                            إجمالي النقاط
+                        </th>
+
+                        <th class="text-muted fw-semibold text-center"
+                            style="width: 120px;">
+                            الإجراءات
+                        </th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Count > 0)
+                    {
+                        var index = 1;
+
+                        foreach (var child in Model)
+                        {
+                            <tr>
+
+                                <td class="text-muted">
+                                    @index
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @child.Name
+                                </td>
+
+                                <td>
+                                    @child.SchoolStage
+                                </td>
+
+                                <td class="text-center">
+                                    <span class="badge bg-light text-dark">
+                                        @child.TotalPoints
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-secondary"
+                                            disabled
+                                            title="ملف المخدوم سيتم تنفيذه لاحقًا">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            index++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+
+                                <div class="mb-3">
+                                    <i class="bi bi-people display-5 text-muted"></i>
+                                </div>
+
+                                <h6 class="fw-bold mb-2">
+                                    @if (!string.IsNullOrWhiteSpace(search))
+                                    {
+                                        <span>لا توجد نتائج للبحث</span>
+                                    }
+                                    else
+                                    {
+                                        <span>لا يوجد مخدومون في هذا القطاع</span>
+                                    }
+                                </h6>
+
+                                <p class="text-muted small mb-0">
+                                    @if (!string.IsNullOrWhiteSpace(search))
+                                    {
+                                        <span>جرّب البحث باستخدام اسم آخر.</span>
+                                    }
+                                    else
+                                    {
+                                        <span>ستظهر المخدومون هنا عند إضافتهم.</span>
+                                    }
+                                </p>
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

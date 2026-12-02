@@ -1,5 +1,4 @@
-﻿
-:root {
+﻿:root {
     --coptic-gold: #c9a66b;
     --coptic-gold-light: #e2c895;
     --coptic-red: #9e5148;
@@ -480,4 +479,159 @@
         .landing-content h1 {
             font-size: 28px;
         }
+}
+
+/* =========================
+   Professional Toast Notifications
+========================= */
+
+.toast-container {
+    top: 22px !important;
+    left: 22px !important; /* يظهر في أعلى اليسار بعيداً عن السايدبار في RTL */
+    right: auto !important;
+    z-index: 1090;
+    width: min(390px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    direction: rtl;
+    padding: 0 !important;
+}
+
+    /* التغلب على ألوان Bootstrap الافتراضية مثل bg-danger و bg-success */
+    .toast-container .toast,
+    .toast-container .app-toast {
+        width: 100%;
+        max-width: 100%;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        background: #fffdf8 !important;
+        color: #202c40 !important;
+        border: 1px solid rgba(201, 166, 107, 0.4) !important;
+        border-right: 5px solid var(--coptic-gold, #c9a66b) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 12px 30px rgba(24, 38, 59, 0.14);
+        overflow: hidden;
+    }
+
+        .toast-container .toast:not(.show) {
+            display: none !important;
+        }
+
+        /* أيقونة أنيقة تلقائية قبل النص */
+        .toast-container .app-toast::before {
+            content: "✥";
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(201, 166, 107, 0.15);
+            color: #9b794b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+    .toast-container .toast-body {
+        flex: 1;
+        padding: 0 !important;
+        margin: 0;
+        text-align: right !important;
+        color: #202c40 !important;
+        font-family: 'Cairo', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.65;
+    }
+
+    /* إصلاح زر الإغلاق ليصبح داكناً ومتناسقاً وفي مكانه الصحيح */
+    .toast-container .toast .btn-close {
+        position: static !important;
+        margin: 0 !important;
+        padding: 6px;
+        flex-shrink: 0;
+        filter: none !important; /* يلغي تأثير btn-close-white */
+        opacity: 0.45;
+        font-size: 11px;
+        border-radius: 6px;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+        .toast-container .toast .btn-close:hover {
+            opacity: 0.9;
+            background-color: rgba(32, 44, 64, 0.08);
+        }
+
+    .toast-container .toast.show {
+        animation: toastSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* حالة النجاح (Success) */
+.toast-container .toast.toast-success,
+.toast-container .toast.bg-success,
+.toast-container .toast.text-bg-success {
+    border-right-color: var(--coptic-green, #637d68) !important;
+}
+
+    .toast-container .toast.toast-success::before,
+    .toast-container .toast.bg-success::before,
+    .toast-container .toast.text-bg-success::before {
+        content: "✓";
+        background: rgba(99, 125, 104, 0.14);
+        color: var(--coptic-green, #637d68);
+    }
+
+/* حالة الخطأ (Error) */
+.toast-container .toast.toast-error,
+.toast-container .toast.bg-danger,
+.toast-container .toast.text-bg-danger {
+    border-right-color: var(--coptic-red, #9e5148) !important;
+}
+
+    .toast-container .toast.toast-error::before,
+    .toast-container .toast.bg-danger::before,
+    .toast-container .toast.text-bg-danger::before {
+        content: "!";
+        background: rgba(158, 81, 72, 0.14);
+        color: var(--coptic-red, #9e5148);
+    }
+
+/* حالة التحذير (Warning) */
+.toast-container .toast.toast-warning,
+.toast-container .toast.bg-warning,
+.toast-container .toast.text-bg-warning {
+    border-right-color: #c49a42 !important;
+}
+
+    .toast-container .toast.toast-warning::before,
+    .toast-container .toast.bg-warning::before,
+    .toast-container .toast.text-bg-warning::before {
+        content: "⚠";
+        background: rgba(196, 154, 66, 0.15);
+        color: #9e7828;
+    }
+
+@media (max-width: 576px) {
+    .toast-container {
+        top: 14px !important;
+        left: 14px !important;
+        right: 14px !important;
+        width: auto;
+    }
 }

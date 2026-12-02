@@ -12,10 +12,9 @@
 <div id="sectorsPage"
      class="container-fluid"
      data-operation-failed="@Localizer["OperationFailed"]"
-     data-update-url-template="@Url.Action("Update", "Stages", new { id = "__id__" })">
+     data-update-url-template="@Url.Action("Update", "Stages", new { id = "__id__" })" data-children-url-template="@Url.Action("Index", "Children", new { stageId = "__id__" })">
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-
         <div>
             <h3 class="fw-bold mb-2">
                 @Localizer["SectorManagementTitle"]
@@ -33,19 +32,13 @@
 
             <i class="bi bi-plus-lg me-1"></i>
             @Localizer["AddSector"]
-
         </button>
-
     </div>
 
     <div class="card border-0 shadow-sm">
-
         <div class="card-body p-0">
-
             <div class="table-responsive">
-
                 <table class="table align-middle mb-0">
-
                     <thead class="table-light">
                         <tr>
                             <th scope="col">#</th>
@@ -81,10 +74,14 @@
 
                                     <td>@(i + 1)</td>
 
-                                    <td class="fw-semibold sector-name">
-                                        @sector.Name
+                                    <td class="fw-semibold">
+                                        <a asp-controller="Children"
+                                           asp-action="Index"
+                                           asp-route-stageId="@sector.Id"
+                                           class="text-decoration-none sector-name">
+                                            @sector.Name
+                                        </a>
                                     </td>
-
                                     <td class="text-center">
                                         <button type="button"
                                                 class="btn btn-sm btn-outline-primary edit-sector-btn"
@@ -93,27 +90,19 @@
 
                                             <i class="bi bi-pencil-square"></i>
                                             @Localizer["Edit"]
-
                                         </button>
                                     </td>
-
                                 </tr>
                             }
                         }
-
                     </tbody>
                 </table>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
-<div class="toast-container position-fixed top-0 end-0 p-3"
-     style="z-index: 1090;">
 
+<div class="toast-container position-fixed p-3" id="toastContainer">
     <div id="appToast"
          class="toast app-toast align-items-center border-0 position-relative"
          role="alert"
@@ -127,10 +116,10 @@
                 data-bs-dismiss="toast"
                 aria-label="@Localizer["Cancel"]">
         </button>
-
     </div>
+</div>
 
-</div>@await Html.PartialAsync(
+@await Html.PartialAsync(
     "_CreateModal",
     new CreateStageRequest())
 

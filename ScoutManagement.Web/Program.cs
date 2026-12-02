@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Localization;
 using ScoutManagement.Application;
 using ScoutManagement.Infrastructure;
+using ScoutManagement.Infrastructure.Persistence;
 using ScoutManagement.Web;
 using System.Globalization;
 var builder = WebApplication.CreateBuilder(args);
@@ -60,5 +61,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
+await DatabaseInitializer.InitializeAsync(app.Services);
 app.Run();

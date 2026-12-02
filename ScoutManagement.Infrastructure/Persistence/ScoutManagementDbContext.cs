@@ -13,7 +13,7 @@ namespace ScoutManagement.Infrastructure.Persistence
         }
 
         public DbSet<Stage> Stages => Set<Stage>();
-
+        public DbSet<Child> Children => Set<Child>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
