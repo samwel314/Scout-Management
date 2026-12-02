@@ -1,24 +1,40 @@
-﻿@using ScoutManagement.Application.Children.DTOs
+﻿
+@using Microsoft.Extensions.Localization
+@using ScoutManagement.Application.Children.DTOs
+@using ScoutManagement.Web.Models.Children
+@using ScoutManagement.Web
+
 @model IReadOnlyList<ChildListItemDto>
 
+@inject IStringLocalizer<SharedResource> Localizer
+
 @{
-    ViewData["Title"] = "المخدومين";
+    ViewData["Title"] = Localizer["Children.ManagementTitle"];
+
     var stageId = (Guid)ViewBag.StageId;
     var stageName = (string)ViewBag.StageName;
     var search = ViewBag.Search as string;
 }
 
-<div class="container-fluid">
+<div id="childrenPage"
+     class="container-fluid"
+     data-operation-failed="@Localizer["OperationFailed"]"
+     data-search-term="@search" data-child-details-url-template="@Url.Action("Details", "Children", new { id = "__id__" })"
+data-child-update-url-template="@Url.Action("Update", "Children", new { id = "__id__" })" data-no-children="@Localizer["Children.NoChildren"]"
+data-no-results="@Localizer["Children.NoResults"]"
+data-no-results-hint="@Localizer["Children.NoResultsHint"]"
+data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
 
     <!-- Page Header -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
         <div>
             <div class="d-flex align-items-center gap-2 mb-2">
+
                 <a asp-controller="Stages"
                    asp-action="Index"
                    class="text-decoration-none text-muted">
-                    القطاعات
+                    @Localizer["SectorManagementTitle"]
                 </a>
 
                 <i class="bi bi-chevron-left text-muted small"></i>
@@ -26,59 +42,48 @@
                 <span class="text-muted small">
                     @stageName
                 </span>
+
             </div>
 
-            <h4 class="fw-bold mb-1">
-                المخدومين
-            </h4>
+            <h3 class="fw-bold mb-2">
+                @Localizer["Children.ManagementTitle"]
+            </h3>
 
             <p class="text-muted mb-0">
-                عرض وإدارة مخدومي قطاع
-                <strong class="fw-bolder text-dark">@stageName</strong>
+                @Localizer["Children.ManagementDescription"]
+                <strong class="text-dark">@stageName</strong>
             </p>
         </div>
 
-        <div>
-            <button type="button"
-                    class="btn btn-primary"
-                    disabled
-                    title="سيتم تفعيل الإضافة في الخطوة التالية">
+        <button type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#createChildModal">
 
-                <i class="bi bi-plus-lg me-1"></i>
-                إضافة مخدوم
+            <i class="bi bi-plus-lg me-1"></i>
+            @Localizer["Children.AddNew"]
 
-            </button>
-        </div>
+        </button>
 
     </div>
-
-    <!-- Validation / Error Messages -->
-    @if (!ViewData.ModelState.IsValid)
-    {
-        <div class="alert alert-danger" role="alert">
-            @foreach (var error in ViewData.ModelState.Values
-                .SelectMany(value => value.Errors))
-            {
-                <div>@error.ErrorMessage</div>
-            }
-        </div>
-    }
 
     <!-- Children Card -->
     <div class="card border-0 shadow-sm">
 
-        <!-- Card Header -->
         <div class="card-header bg-white border-0 py-3">
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
                 <div>
                     <h6 class="fw-bold mb-1">
-                        قائمة المخدومين
+                        @Localizer["Children.ListTitle"]
                     </h6>
 
-                    <span class="text-muted small">
-                        @Model.Count مخدوم
+                    <span class="text-muted small"
+                          id="childrenCount"
+                          data-count="@Model.Count"
+                          data-suffix="@Localizer["Children.CountSuffix"]">
+                        @Model.Count @Localizer["Children.CountSuffix"]
                     </span>
                 </div>
 
@@ -92,21 +97,15 @@
                            name="stageId"
                            value="@stageId" />
 
-                    <div class="input-group" dir="rtl">
-
-                        <input type="search"
-                               name="search"
-                               value="@search"
-                               class="form-control bg-light border-end-0"
-                               placeholder="ابحث باسم المخدوم..."
-                               aria-label="البحث عن مخدوم" />
-
-                   
-                    </div>
+                    <input type="search"
+                           name="search"
+                           value="@search"
+                           class="form-control"
+                           placeholder="@Localizer["Children.SearchPlaceholder"]" />
 
                     <button type="submit"
                             class="btn btn-outline-primary">
-                        بحث
+                        @Localizer["Common.Search"]
                     </button>
 
                     @if (!string.IsNullOrWhiteSpace(search))
@@ -114,11 +113,8 @@
                         <a asp-controller="Children"
                            asp-action="Index"
                            asp-route-stageId="@stageId"
-                           class="btn btn-outline-secondary"
-                           title="مسح البحث">
-
-                            <i class="bi bi-x-lg"></i>
-
+                           class="btn btn-outline-secondary">
+                            @Localizer["Common.Clear"]
                         </a>
                     }
 
@@ -134,113 +130,96 @@
             <table class="table align-middle mb-0">
 
                 <thead class="table-light">
-
                     <tr>
-                        <th class="text-muted fw-semibold"
-                            style="width: 70px;">
-                            #
+                        <th scope="col">#</th>
+                        <th scope="col">@Localizer["Children.Name"]</th>
+                        <th scope="col">@Localizer["Children.SchoolStage"]</th>
+                        <th scope="col" class="text-center">
+                            @Localizer["Children.TotalPoints"]
                         </th>
-
-                        <th class="text-muted fw-semibold">
-                            اسم المخدوم
-                        </th>
-
-                        <th class="text-muted fw-semibold">
-                            المرحلة الدراسية
-                        </th>
-
-                        <th class="text-muted fw-semibold text-center">
-                            إجمالي النقاط
-                        </th>
-
-                        <th class="text-muted fw-semibold text-center"
-                            style="width: 120px;">
-                            الإجراءات
+                        <th scope="col" class="text-center">
+                            @Localizer["Actions"]
                         </th>
                     </tr>
-
                 </thead>
 
-                <tbody>
+              <tbody id="childrenTableBody"
+       data-edit-label="@Localizer["Edit"]">
 
-                    @if (Model.Count > 0)
+                    @if (Model.Count == 0)
                     {
-                        var index = 1;
-
-                        foreach (var child in Model)
-                        {
-                            <tr>
-
-                                <td class="text-muted">
-                                    @index
-                                </td>
-
-                                <td class="fw-semibold">
-                                    @child.Name
-                                </td>
-
-                                <td>
-                                    @child.SchoolStage
-                                </td>
-
-                                <td class="text-center">
-                                    <span class="badge bg-light text-dark">
-                                        @child.TotalPoints
-                                    </span>
-                                </td>
-
-                                <td class="text-center">
-
-                                    <button type="button"
-                                            class="btn btn-sm btn-outline-secondary"
-                                            disabled
-                                            title="ملف المخدوم سيتم تنفيذه لاحقًا">
-
-                                        <i class="bi bi-eye"></i>
-
-                                    </button>
-
-                                </td>
-
-                            </tr>
-
-                            index++;
-                        }
-                    }
-                    else
-                    {
-                        <tr>
+                        <tr id="emptyChildrenMessage">
                             <td colspan="5" class="text-center py-5">
 
-                                <div class="mb-3">
-                                    <i class="bi bi-people display-5 text-muted"></i>
+                                <div class="text-muted">
+                                    <i class="bi bi-people fs-2 d-block mb-2"></i>
+
+                                    <h6 class="fw-bold">
+                                        @if (!string.IsNullOrWhiteSpace(search))
+                                        {
+                                            @Localizer["Children.NoResults"]
+                                        }
+                                        else
+                                        {
+                                            @Localizer["Children.NoChildren"]
+                                        }
+                                    </h6>
+
+                                    <p class="small mb-0">
+                                        @if (!string.IsNullOrWhiteSpace(search))
+                                        {
+                                            @Localizer["Children.NoResultsHint"]
+                                        }
+                                        else
+                                        {
+                                            @Localizer["Children.NoChildrenHint"]
+                                        }
+                                    </p>
                                 </div>
-
-                                <h6 class="fw-bold mb-2">
-                                    @if (!string.IsNullOrWhiteSpace(search))
-                                    {
-                                        <span>لا توجد نتائج للبحث</span>
-                                    }
-                                    else
-                                    {
-                                        <span>لا يوجد مخدومون في هذا القطاع</span>
-                                    }
-                                </h6>
-
-                                <p class="text-muted small mb-0">
-                                    @if (!string.IsNullOrWhiteSpace(search))
-                                    {
-                                        <span>جرّب البحث باستخدام اسم آخر.</span>
-                                    }
-                                    else
-                                    {
-                                        <span>ستظهر المخدومون هنا عند إضافتهم.</span>
-                                    }
-                                </p>
 
                             </td>
                         </tr>
                     }
+                    else
+                    {
+@for (var i = 0; i < Model.Count; i++)
+{
+    var child = Model[i];
+
+    <tr data-child-id="@child.Id"
+        data-child-name="@child.Name">
+
+        <td>@(i + 1)</td>
+
+        <td class="fw-semibold">
+            @child.Name
+        </td>
+
+        <td>
+            @Localizer[$"SchoolStage.{child.SchoolStage}"]
+        </td>
+
+        <td class="text-center">
+            <span class="badge bg-light text-dark">
+                @child.TotalPoints
+            </span>
+        </td>
+
+        <td class="text-center">
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary edit-child-btn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editChildModal"
+                    data-child-id="@child.Id">
+
+                <i class="bi bi-pencil-square"></i>
+                @Localizer["Edit"]
+
+            </button>
+        </td>
+
+    </tr>
+}                    }
 
                 </tbody>
 
@@ -251,3 +230,36 @@
     </div>
 
 </div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed p-3" id="toastContainer">
+
+    <div id="appToast"
+         class="toast app-toast align-items-center border-0 position-relative"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+        <div class="toast-body text-center" id="appToastMessage"></div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="toast"
+                aria-label="@Localizer["Common.Cancel"]">
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Create Modal -->
+@await Html.PartialAsync(
+    "_CreateChildModal",
+    new ScoutManagement.Web.Models.Children.CreateChildRequest { StageId = stageId })
+    @await Html.PartialAsync(
+    "_EditChildModal",
+    new ScoutManagement.Web.Models.Children.UpdateChildRequest { StageId = stageId })
+@section Scripts {
+    <script src="~/js/features/children.js"
+            asp-append-version="true"></script>
+}

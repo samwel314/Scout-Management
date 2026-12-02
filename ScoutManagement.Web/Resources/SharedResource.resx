@@ -1,73 +1,333 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<root>
-	<resheader name="resmimetype">
-		<value>text/microsoft-resx</value>
-	</resheader>
-	<resheader name="version">
-		<value>2.0</value>
-	</resheader>
-	<resheader name="reader">
-		<value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
-	</resheader>
-	<resheader name="writer">
-		<value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
-	</resheader>
-
-	<data name="SectorNameRequired" xml:space="preserve">
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SectorNameRequired" xml:space="preserve">
     <value>اسم القطاع مطلوب.</value>
   </data>
-	<data name="SectorNameMaxLength" xml:space="preserve">
+  <data name="SectorNameMaxLength" xml:space="preserve">
     <value>اسم القطاع يجب ألا يزيد عن 100 حرف.</value>
   </data>
-	<data name="SectorNameArabicOnly" xml:space="preserve">
+  <data name="SectorNameArabicOnly" xml:space="preserve">
     <value>اسم القطاع يجب أن يحتوي على حروف عربية فقط، مع مسافة واحدة بين الكلمات.</value>
   </data>
-	<data name="SectorName" xml:space="preserve">
+  <data name="SectorName" xml:space="preserve">
     <value>اسم القطاع</value>
   </data>
+  <data name="SectorCreated" xml:space="preserve">
+    <value>تم إضافة القطاع بنجاح.</value>
+  </data>
+  <data name="SectorUpdated" xml:space="preserve">
+    <value>تم تعديل بيانات القطاع بنجاح.</value>
+  </data>
+  <data name="SectorNotFound" xml:space="preserve">
+    <value>القطاع غير موجود.</value>
+  </data>
+  <data name="SectorAlreadyExists" xml:space="preserve">
+    <value>يوجد قطاع بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="OperationFailed" xml:space="preserve">
+    <value>حدث خطأ أثناء تنفيذ العملية. حاول مرة أخرى.</value>
+  </data>
+  <data name="SectorManagementTitle" xml:space="preserve">
+    <value>إدارة القطاعات</value>
+  </data>
+  <data name="SectorManagementDescription" xml:space="preserve">
+    <value>إدارة القطاعات الكشفية ومتابعة بياناتها.</value>
+  </data>
+  <data name="AddSector" xml:space="preserve">
+    <value>إضافة قطاع</value>
+  </data>
+  <data name="EditSector" xml:space="preserve">
+    <value>تعديل القطاع</value>
+  </data>
+  <data name="NoSectors" xml:space="preserve">
+    <value>لا توجد قطاعات مسجلة حتى الآن.</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Children.NameRequired" xml:space="preserve">
+    <value>اسم المخدوم مطلوب.</value>
+  </data>
+  <data name="Children.NameMaxLength" xml:space="preserve">
+    <value>الاسم يجب ألا يزيد عن 150 حرفًا.</value>
+  </data>
+  <data name="Children.NameFullName" xml:space="preserve">
+    <value>يجب إدخال الاسم مكونًا من ثلاثة أو أربعة أجزاء.</value>
+  </data>
+  <data name="Children.AddressRequired" xml:space="preserve">
+    <value>العنوان مطلوب.</value>
+  </data>
+  <data name="Children.SchoolStageRequired" xml:space="preserve">
+    <value>المرحلة الدراسية مطلوبة.</value>
+  </data>
+  <data name="Children.PersonalPhoneInvalid" xml:space="preserve">
+    <value>رقم الهاتف الشخصي غير صحيح.</value>
+  </data>
+  <data name="Children.GuardianPhoneInvalid" xml:space="preserve">
+    <value>رقم هاتف ولي الأمر غير صحيح.</value>
+  </data>
+  <data name="Children.StageRequired" xml:space="preserve">
+    <value>يجب اختيار القطاع.</value>
+  </data>
+  <data name="Children.DateOfBirthFuture" xml:space="preserve">
+    <value>تاريخ الميلاد لا يمكن أن يكون في المستقبل.</value>
+  </data>
+  <data name="Children.PhoneRequired" xml:space="preserve">
+    <value>يجب إدخال رقم هاتف المخدوم أو رقم هاتف ولي الأمر على الأقل.</value>
+  </data>
+  <data name="Children.AddNew" xml:space="preserve">
+    <value>إضافة مخدوم جديد</value>
+  </data>
+  <data name="Children.Name" xml:space="preserve">
+    <value>اسم المخدوم رباعي</value>
+  </data>
+  <data name="Children.SchoolStage" xml:space="preserve">
+    <value>المرحلة الدراسية</value>
+  </data>
+  <data name="Children.Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Children.DateOfBirth" xml:space="preserve">
+    <value>تاريخ الميلاد</value>
+  </data>
+  <data name="Children.PersonalPhoneNumber" xml:space="preserve">
+    <value>رقم هاتف المخدوم</value>
+  </data>
+  <data name="Children.GuardianPhoneNumber" xml:space="preserve">
+    <value>رقم هاتف ولي الأمر</value>
+  </data>
+  <data name="Children.Notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="Common.Select" xml:space="preserve">
+    <value>اختر</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Children.Created" xml:space="preserve">
+    <value>تمت إضافة المخدوم بنجاح</value>
+  </data>
+  <data name="Children.StageNotFound" xml:space="preserve">
+    <value>القطاع المحدد غير موجود</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>اختر</value>
+  </data>
+  <data name="SchoolStage.Nursery" xml:space="preserve">
+    <value>حضانة</value>
+  </data>
+  <data name="SchoolStage.FirstKindergarten" xml:space="preserve">
+    <value>KG1</value>
+  </data>
+  <data name="SchoolStage.SecondKindergarten" xml:space="preserve">
+    <value>KG2</value>
+  </data>
+  <data name="SchoolStage.FirstPrimary" xml:space="preserve">
+    <value>الصف الأول الابتدائي</value>
+  </data>
+  <data name="SchoolStage.SecondPrimary" xml:space="preserve">
+    <value>الصف الثاني الابتدائي</value>
+  </data>
+  <data name="SchoolStage.ThirdPrimary" xml:space="preserve">
+    <value>الصف الثالث الابتدائي</value>
+  </data>
+  <data name="SchoolStage.FourthPrimary" xml:space="preserve">
+    <value>الصف الرابع الابتدائي</value>
+  </data>
+  <data name="SchoolStage.FifthPrimary" xml:space="preserve">
+    <value>الصف الخامس الابتدائي</value>
+  </data>
+  <data name="SchoolStage.SixthPrimary" xml:space="preserve">
+    <value>الصف السادس الابتدائي</value>
+  </data>
+  <data name="SchoolStage.FirstPreparatory" xml:space="preserve">
+    <value>الصف الأول الإعدادي</value>
+  </data>
+  <data name="SchoolStage.SecondPreparatory" xml:space="preserve">
+    <value>الصف الثاني الإعدادي</value>
+  </data>
+  <data name="SchoolStage.ThirdPreparatory" xml:space="preserve">
+    <value>الصف الثالث الإعدادي</value>
+  </data>
+  <data name="SchoolStage.FirstSecondary" xml:space="preserve">
+    <value>الصف الأول الثانوي</value>
+  </data>
+  <data name="SchoolStage.SecondSecondary" xml:space="preserve">
+    <value>الصف الثاني الثانوي</value>
+  </data>
+  <data name="SchoolStage.ThirdSecondary" xml:space="preserve">
+    <value>الصف الثالث الثانوي</value>
+  </data>
+  <data name="SchoolStage.University" xml:space="preserve">
+    <value>جامعة</value>
+  </data>
+  <data name="Children.Updated" xml:space="preserve">
+    <value>تم تعديل بيانات المخدوم بنجاح.</value>
+  </data>
+  <data name="Children.NotFound" xml:space="preserve">
+    <value>المخدوم غير موجود.</value>
+  </data>
 
-	<data name="SectorCreated" xml:space="preserve">
-  <value>تم إضافة القطاع بنجاح.</value>
-</data>
-	<data name="SectorUpdated" xml:space="preserve">
-  <value>تم تعديل بيانات القطاع بنجاح.</value>
-</data>
-	<data name="SectorNotFound" xml:space="preserve">
-  <value>القطاع غير موجود.</value>
-</data>
-	<data name="SectorAlreadyExists" xml:space="preserve">
-  <value>يوجد قطاع بهذا الاسم بالفعل.</value>
-</data>
-	<data name="OperationFailed" xml:space="preserve">
-  <value>حدث خطأ أثناء تنفيذ العملية. حاول مرة أخرى.</value>
-</data>
 
-
-	<data name="SectorManagementTitle" xml:space="preserve">
-  <value>إدارة القطاعات</value>
-</data>
-	<data name="SectorManagementDescription" xml:space="preserve">
-  <value>إدارة القطاعات الكشفية ومتابعة بياناتها.</value>
-</data>
-	<data name="AddSector" xml:space="preserve">
-  <value>إضافة قطاع</value>
-</data>
-	<data name="EditSector" xml:space="preserve">
-  <value>تعديل القطاع</value>
-</data>
-	<data name="NoSectors" xml:space="preserve">
-  <value>لا توجد قطاعات مسجلة حتى الآن.</value>
-</data>
-	<data name="Actions" xml:space="preserve">
-  <value>الإجراءات</value>
-</data>
-	<data name="Edit" xml:space="preserve">
-  <value>تعديل</value>
-</data>
-	<data name="Save" xml:space="preserve">
-  <value>حفظ</value>
-</data>
-	<data name="Cancel" xml:space="preserve">
-  <value>إلغاء</value>
-</data>
+	<data name="Children.ManagementTitle">
+		<value>إدارة المخدومين</value>
+	</data>
+	<data name="Children.ManagementDescription">
+		<value>عرض وإدارة مخدومي القطاع:</value>
+	</data>
+	<data name="Children.ListTitle">
+		<value>قائمة المخدومين</value>
+	</data>
+	<data name="Children.CountSuffix">
+		<value>مخدوم</value>
+	</data>
+	<data name="Children.SearchPlaceholder">
+		<value>ابحث باسم المخدوم...</value>
+	</data>
+	<data name="Children.TotalPoints">
+		<value>إجمالي النقاط</value>
+	</data>
+	<data name="Children.NoResults">
+		<value>لا توجد نتائج للبحث</value>
+	</data>
+	<data name="Children.NoResultsHint">
+		<value>جرّب البحث باستخدام اسم آخر.</value>
+	</data>
+	<data name="Children.NoChildren">
+		<value>لا يوجد مخدومون في هذا القطاع</value>
+	</data>
+	<data name="Children.NoChildrenHint">
+		<value>سيظهر المخدومون هنا عند إضافتهم.</value>
+	</data>
+	<data name="Common.Search">
+		<value>بحث</value>
+	</data>
+	<data name="Common.Clear">
+		<value>مسح البحث</value>
+	</data>
+	<data name="SchoolStage.Nursery">
+		<value>حضانة</value>
+	</data>
+	<data name="SchoolStage.FirstPrimary">
+		<value>أولى ابتدائي</value>
+	</data>
+	<data name="SchoolStage.SecondPrimary">
+		<value>تانية ابتدائي</value>
+	</data>
+	<data name="SchoolStage.ThirdPrimary">
+		<value>تالتة ابتدائي</value>
+	</data>
+	<data name="SchoolStage.FourthPrimary">
+		<value>رابعة ابتدائي</value>
+	</data>
+	<data name="SchoolStage.FifthPrimary">
+		<value>خامسة ابتدائي</value>
+	</data>
+	<data name="SchoolStage.SixthPrimary">
+		<value>سادسة ابتدائي</value>
+	</data>
+	<data name="SchoolStage.FirstPreparatory">
+		<value>أولى إعدادي</value>
+	</data>
+	<data name="SchoolStage.SecondPreparatory">
+		<value>تانية إعدادي</value>
+	</data>
+	<data name="SchoolStage.ThirdPreparatory">
+		<value>تالتة إعدادي</value>
+	</data>
+	<data name="SchoolStage.FirstSecondary">
+		<value>أولى ثانوي</value>
+	</data>
+	<data name="SchoolStage.SecondSecondary">
+		<value>تانية ثانوي</value>
+	</data>
+	<data name="SchoolStage.ThirdSecondary">
+		<value>تالتة ثانوي</value>
+	</data>
+	<data name="SchoolStage.University">
+		<value>جامعة</value>
+	</data>
+	<data name="Children.StageRequired">
+		<value>يجب اختيار المرحلة الدراسية.</value>
+	</data>
+	<data name="Children.DateOfBirthFuture">
+		<value>يجب إدخال تاريخ ميلاد صحيح.</value>
+	</data>
 </root>

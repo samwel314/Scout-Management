@@ -551,10 +551,11 @@
     /* إصلاح زر الإغلاق ليصبح داكناً ومتناسقاً وفي مكانه الصحيح */
     .toast-container .toast .btn-close {
         position: static !important;
-        margin: 0 !important;
+        margin-inline-start: 8px !important;
+        margin-inline-end: 0 !important;
         padding: 6px;
         flex-shrink: 0;
-        filter: none !important; /* يلغي تأثير btn-close-white */
+        filter: none !important;
         opacity: 0.45;
         font-size: 11px;
         border-radius: 6px;

@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using ScoutManagement.Application.Abstractions.Persistence;
 using ScoutManagement.Application.Children.DTOs;
@@ -21,7 +22,7 @@ public sealed class ChildService : IChildService
         _logger = logger;
     }
 
-    public async Task<ChildDetailsDto?> GetDetailsAsync(
+    public async Task<Result<ChildDetailsDto>> GetDetailsAsync(
         Guid id,
         CancellationToken cancellationToken = default)
     {
@@ -51,27 +52,30 @@ public sealed class ChildService : IChildService
             _logger.LogWarning(
                 "Child was not found. ChildId: {ChildId}", id);
 
-            return null;
+            return Result<ChildDetailsDto>.Failure(
+                ResultError.NotFound,
+                "The requested child was not found.");
         }
 
         _logger.LogInformation(
             "Child details retrieved successfully. ChildId: {ChildId}", id);
 
-        return new ChildDetailsDto(
-            child.Id,
-            child.Name,
-            child.StageId,
-            child.StageName,
-            child.Address,
-            child.SchoolStage.ToString(),
-            child.DateOfBirth.HasValue
-                ? child.DateOfBirth.Value.ToDateTime(TimeOnly.MinValue)
-                : null,
-            child.PersonalPhoneNumber,
-            child.GuardianPhoneNumber,
-            child.Notes,
-            0
-        );
+        return Result<ChildDetailsDto>.Success(
+            new ChildDetailsDto(
+                child.Id,
+                child.Name,
+                child.StageId,
+                child.StageName,
+                child.Address,
+                child.SchoolStage.ToString(),
+                child.DateOfBirth.HasValue
+                    ? child.DateOfBirth.Value.ToDateTime(TimeOnly.MinValue)
+                    : null,
+                child.PersonalPhoneNumber,
+                child.GuardianPhoneNumber,
+                child.Notes,
+                0
+            ));
     }
 
     public async Task<Result<ChildDetailsDto>> CreateAsync(
@@ -81,12 +85,12 @@ public sealed class ChildService : IChildService
         _logger.LogInformation(
             "Creating child. StageId: {StageId}", request.StageId);
 
-        var stageExists = await _context.Stages
-            .AnyAsync(
-                stage => stage.Id == request.StageId,
-                cancellationToken);
+        var stageName = await _context.Stages
+            .Where(stage => stage.Id == request.StageId)
+            .Select(stage => stage.Name)
+            .FirstOrDefaultAsync(cancellationToken);
 
-        if (!stageExists)
+        if (stageName is null)
         {
             _logger.LogWarning(
                 "Child creation failed. Stage not found. StageId: {StageId}",
@@ -123,11 +127,8 @@ public sealed class ChildService : IChildService
                 child.Id,
                 child.StageId);
 
-            var childDetails = await GetDetailsAsync(
-                child.Id,
-                cancellationToken);
-
-            return Result<ChildDetailsDto>.Success(childDetails!);
+            return Result<ChildDetailsDto>.Success(
+                MapToDetailsDto(child, stageName));
         }
         catch (ArgumentException exception)
         {
@@ -165,12 +166,12 @@ public sealed class ChildService : IChildService
                 "The child was not found.");
         }
 
-        var stageExists = await _context.Stages
-            .AnyAsync(
-                stage => stage.Id == request.StageId,
-                cancellationToken);
+        var stageName = await _context.Stages
+            .Where(stage => stage.Id == request.StageId)
+            .Select(stage => stage.Name)
+            .FirstOrDefaultAsync(cancellationToken);
 
-        if (!stageExists)
+        if (stageName is null)
         {
             _logger.LogWarning(
                 "Child update failed. Stage not found. ChildId: {ChildId}, StageId: {StageId}",
@@ -204,11 +205,8 @@ public sealed class ChildService : IChildService
                 child.Id,
                 child.StageId);
 
-            var childDetails = await GetDetailsAsync(
-                child.Id,
-                cancellationToken);
-
-            return Result<ChildDetailsDto>.Success(childDetails!);
+            return Result<ChildDetailsDto>.Success(
+                MapToDetailsDto(child, stageName));
         }
         catch (ArgumentException exception)
         {
@@ -224,9 +222,9 @@ public sealed class ChildService : IChildService
     }
 
     public async Task<Result<IReadOnlyList<ChildListItemDto>>> GetByStageAsync(
-      Guid stageId,
-      string? search = null,
-      CancellationToken cancellationToken = default)
+        Guid stageId,
+        string? search = null,
+        CancellationToken cancellationToken = default)
     {
         _logger.LogInformation(
             "Getting children for stage {StageId}. Search: {Search}",
@@ -281,5 +279,26 @@ public sealed class ChildService : IChildService
         CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
+    }
+
+    private static ChildDetailsDto MapToDetailsDto(
+        Child child,
+        string stageName)
+    {
+        return new ChildDetailsDto(
+            child.Id,
+            child.Name,
+            child.StageId,
+            stageName,
+            child.Address,
+            child.SchoolStage.ToString(),
+            child.DateOfBirth.HasValue
+                ? child.DateOfBirth.Value.ToDateTime(TimeOnly.MinValue)
+                : null,
+            child.PersonalPhoneNumber,
+            child.GuardianPhoneNumber,
+            child.Notes,
+            0
+        );
     }
 }

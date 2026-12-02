@@ -1,0 +1,204 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Domain.Entities
+@using ScoutManagement.Web.Models.Children
+@using ScoutManagement.Web
+
+@model UpdateChildRequest
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="modal fade"
+     id="editChildModal"
+     tabindex="-1"
+     aria-labelledby="editChildModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+
+        <div class="modal-content border-0 shadow">
+
+            <form id="editChildForm"
+                  asp-controller="Children"
+                  asp-action="Update"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="StageId" type="hidden" />
+                <input type="hidden" id="editChildId" />
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title fw-bold" id="editChildModalLabel">
+                        @Localizer["Edit"]
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="@Localizer["Common.Cancel"]">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="text-center py-4 d-none"
+                         id="editChildLoading">
+                        <div class="spinner-border text-primary"
+                             role="status">
+                        </div>
+                    </div>
+
+                    <div id="editChildFields">
+
+                        <div class="row g-3">
+
+                            <div class="col-12">
+                                <label asp-for="Name" class="form-label fw-semibold">
+                                    @Localizer["Children.Name"]
+                                </label>
+
+                                <input asp-for="Name"
+                                       class="form-control"
+                                       autocomplete="off" />
+
+                                <span asp-validation-for="Name"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="SchoolStage"
+                                       class="form-label fw-semibold">
+                                    @Localizer["Children.SchoolStage"]
+                                </label>
+
+                                <select asp-for="SchoolStage" class="form-select">
+                                    <option value="">
+                                        @Localizer["Common.Select"]
+                                    </option>
+
+                                    @foreach (var stage in Enum.GetValues<SchoolStage>())
+                                    {
+                                        <option value="@stage">
+                                            @Localizer[$"SchoolStage.{stage}"]
+                                        </option>
+                                    }
+                                </select>
+
+                                <span asp-validation-for="SchoolStage"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth"
+                                       class="form-label fw-semibold">
+                                    @Localizer["Children.DateOfBirth"]
+                                </label>
+
+                                <input asp-for="DateOfBirth"
+                                       type="date"
+                                       class="form-control" />
+
+                                <span asp-validation-for="DateOfBirth"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Address"
+                                       class="form-label fw-semibold">
+                                    @Localizer["Children.Address"]
+                                </label>
+
+                                <input asp-for="Address"
+                                       class="form-control"
+                                       autocomplete="street-address" />
+
+                                <span asp-validation-for="Address"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="PersonalPhoneNumber"
+                                       class="form-label fw-semibold">
+                                    @Localizer["Children.PersonalPhoneNumber"]
+                                </label>
+
+                                <input asp-for="PersonalPhoneNumber"
+                                       type="tel"
+                                       inputmode="numeric"
+                                       maxlength="11"
+                                       class="form-control" />
+
+                                <span asp-validation-for="PersonalPhoneNumber"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="GuardianPhoneNumber"
+                                       class="form-label fw-semibold">
+                                    @Localizer["Children.GuardianPhoneNumber"]
+                                </label>
+
+                                <input asp-for="GuardianPhoneNumber"
+                                       type="tel"
+                                       inputmode="numeric"
+                                       maxlength="11"
+                                       class="form-control" />
+
+                                <span asp-validation-for="GuardianPhoneNumber"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Notes"
+                                       class="form-label fw-semibold">
+                                    @Localizer["Children.Notes"]
+                                </label>
+
+                                <textarea asp-for="Notes"
+                                          class="form-control"
+                                          rows="3"></textarea>
+
+                                <span asp-validation-for="Notes"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <span data-valmsg-for="StageId"
+                                      class="text-danger small"
+                                      data-valmsg-replace="true"></span>
+
+                                <div class="text-danger small"
+                                     data-form-error></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        @Localizer["Common.Cancel"]
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="updateChildButton">
+                        @Localizer["Common.Save"]
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

@@ -13,7 +13,7 @@ public interface IChildService
       CancellationToken cancellationToken = default);
 
     // Child Profile
-    Task<ChildDetailsDto?> GetDetailsAsync(
+    Task<Result<ChildDetailsDto>> GetDetailsAsync(
         Guid id,
         CancellationToken cancellationToken = default);
 
