@@ -244,7 +244,7 @@ public sealed class ChildService : IChildService
         }
 
         var children = await query
-            .OrderBy(child => child.Name)
+            .OrderBy(child => child.SchoolStage).ThenBy(child => child.Name)
             .Select(child => new ChildListItemDto(
                 child.Id,
                 child.Name,

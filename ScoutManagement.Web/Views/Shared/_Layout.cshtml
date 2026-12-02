@@ -66,13 +66,14 @@
             <div class="sidebar-divider">
                 <span>✥</span>
             </div>
-@{
-    var currentController =
-        ViewContext.RouteData.Values["controller"]?.ToString();
+            @{
+                var currentController =
+                    ViewContext.RouteData.Values["controller"]?.ToString();
 
-    var isDashboardActive = currentController == "Home";
-    var isStagesActive = currentController == "Stages";
-}
+                var isDashboardActive = currentController == "Home";
+                var isStagesActive = currentController == "Stages";
+                var isChildrenActive = currentController == "Children";
+            }
             <!-- Navigation -->
             <div class="sidebar-content">
 
@@ -100,13 +101,13 @@
     <span>المراحل الكشفية</span>
 </a>
 
-                    <a href="#" class="nav-link disabled"
-                       aria-disabled="true">
-                        <i class="bi bi-people"></i>
-                        <span>الأطفال</span>
-                        <small>قريباً</small>
-                    </a>
+                    <a asp-controller="Stages"
+                       asp-action="Index"
+                       class="nav-link @(isChildrenActive ? "active" : "")">
 
+                        <i class="bi bi-people"></i>
+                        <span>مخدومين</span>
+                    </a>
                     <a href="#" class="nav-link disabled"
                        aria-disabled="true">
                         <i class="bi bi-calendar-check"></i>
