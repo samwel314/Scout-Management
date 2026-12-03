@@ -11,6 +11,7 @@ function initializeCreateChild() {
 
     const page = document.getElementById("childrenPage");
     const tableBody = document.getElementById("childrenTableBody");
+    const mobileList = document.getElementById("childrenMobileList");
 
     const modalElement = document.getElementById("createChildModal");
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
@@ -124,6 +125,7 @@ function initializeCreateChild() {
         }
 
         document.getElementById("emptyChildrenMessage")?.remove();
+        document.getElementById("emptyChildrenMobileMessage")?.remove();
 
         const row = document.createElement("tr");
 
@@ -152,17 +154,6 @@ function initializeCreateChild() {
         const actionsCell = document.createElement("td");
         actionsCell.className = "text-center";
 
-        const actionsContainer = document.createElement("div");
-        actionsContainer.className = "d-flex justify-content-center gap-2 flex-wrap";
-
-        const profileLink = document.createElement("a");
-        profileLink.className = "btn btn-sm btn-outline-info";
-        profileLink.href = page.dataset.childProfileUrlTemplate.replace(
-            "__id__",
-            encodeURIComponent(child.id)
-        );
-        profileLink.textContent = page.dataset.viewProfileLabel;
-
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.className = "btn btn-sm btn-outline-primary edit-child-btn";
@@ -173,8 +164,7 @@ function initializeCreateChild() {
         editIcon.className = "bi bi-pencil-square";
 
         editButton.appendChild(editIcon);
-        actionsContainer.append(profileLink, editButton);
-        actionsCell.appendChild(actionsContainer);
+        actionsCell.appendChild(editButton);
 
         row.append(
             indexCell,
@@ -202,8 +192,102 @@ function initializeCreateChild() {
             tableBody.appendChild(row);
         }
 
+        const mobileCard = createMobileCard(
+            child,
+            schoolStageLabel,
+            mobileList.querySelectorAll(".child-mobile-card").length + 1
+        );
+        insertMobileCardInOrder(mobileCard);
+
         updateRowNumbers();
+        updateMobileCardNumbers();
         updateChildrenCount(1);
+    }
+
+    function createMobileCard(child, schoolStageLabel, index) {
+        const card = document.createElement("article");
+        card.className = "child-mobile-card";
+        card.dataset.childId = child.id;
+        card.dataset.childName = child.name;
+
+        const main = document.createElement("div");
+        main.className = "child-mobile-card-main";
+
+        const avatar = document.createElement("div");
+        avatar.className = "child-mobile-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        const avatarIcon = document.createElement("i");
+        avatarIcon.className = "bi bi-person-fill";
+        avatar.appendChild(avatarIcon);
+
+        const identity = document.createElement("div");
+        identity.className = "child-mobile-identity";
+        const name = document.createElement("h6");
+        name.className = "child-mobile-name";
+        name.textContent = child.name;
+        const schoolStage = document.createElement("span");
+        schoolStage.className = "child-mobile-school-stage";
+        schoolStage.textContent = schoolStageLabel;
+        identity.append(name, schoolStage);
+
+        const number = document.createElement("span");
+        number.className = "child-mobile-index";
+        number.textContent = index;
+        main.append(avatar, identity, number);
+
+        const footer = document.createElement("div");
+        footer.className = "child-mobile-card-footer";
+
+        const points = document.createElement("div");
+        points.className = "child-mobile-points";
+        const pointsIcon = document.createElement("i");
+        pointsIcon.className = "bi bi-star-fill";
+        pointsIcon.setAttribute("aria-hidden", "true");
+        const pointsValue = document.createElement("span");
+        pointsValue.textContent = child.totalPoints ?? 0;
+        const pointsLabel = document.createElement("small");
+        pointsLabel.textContent = page.dataset.totalPointsLabel;
+        points.append(pointsIcon, pointsValue, pointsLabel);
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "btn btn-outline-primary child-mobile-edit edit-child-btn";
+        editButton.dataset.bsToggle = "modal";
+        editButton.dataset.bsTarget = "#editChildModal";
+        editButton.dataset.childId = child.id;
+        const editIcon = document.createElement("i");
+        editIcon.className = "bi bi-pencil-square";
+        editIcon.setAttribute("aria-hidden", "true");
+        editButton.append(editIcon, document.createTextNode(` ${page.dataset.editLabel}`));
+
+        footer.append(points, editButton);
+        card.append(main, footer);
+        return card;
+    }
+
+    function insertMobileCardInOrder(card) {
+        const existingCards = Array.from(
+            mobileList.querySelectorAll(".child-mobile-card")
+        );
+
+        const nextCard = existingCards.find(existingCard =>
+            card.dataset.childName.localeCompare(
+                existingCard.dataset.childName,
+                "ar"
+            ) < 0
+        );
+
+        if (nextCard) {
+            mobileList.insertBefore(card, nextCard);
+        } else {
+            mobileList.appendChild(card);
+        }
+    }
+
+    function updateMobileCardNumbers() {
+        mobileList.querySelectorAll(".child-mobile-card").forEach((card, index) => {
+            card.querySelector(".child-mobile-index").textContent = index + 1;
+        });
     }
 
     function updateRowNumbers() {
@@ -312,6 +396,7 @@ function initializeEditChild() {
     if (!page || !form) return;
 
     const tableBody = document.getElementById("childrenTableBody");
+    const mobileList = document.getElementById("childrenMobileList");
     const modalElement = document.getElementById("editChildModal");
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
 
@@ -331,7 +416,7 @@ function initializeEditChild() {
     $(form).removeData("unobtrusiveValidation");
     $.validator.unobtrusive.parse(form);
 
-    let currentRow = null;
+    let currentChildId = null;
 
     // Load child details when the modal is opened.
     modalElement.addEventListener("show.bs.modal", async event => {
@@ -339,9 +424,9 @@ function initializeEditChild() {
 
         if (!button) return;
 
-        currentRow = button.closest("tr[data-child-id]");
+        currentChildId = button.dataset.childId;
 
-        const childId = button.dataset.childId;
+        const childId = currentChildId;
 
         if (!childId) {
             modal.hide();
@@ -444,7 +529,7 @@ function initializeEditChild() {
 
     modalElement.addEventListener("hidden.bs.modal", () => {
         resetForm();
-        currentRow = null;
+        currentChildId = null;
     });
 
     function fillForm(child) {
@@ -469,61 +554,77 @@ function initializeEditChild() {
     }
 
     function updateChildRow(child) {
-        if (!currentRow) return;
+        if (!currentChildId) return;
+
+        const tableRow = tableBody.querySelector(
+            `tr[data-child-id="${currentChildId}"]`
+        );
+        const mobileCard = mobileList.querySelector(
+            `.child-mobile-card[data-child-id="${currentChildId}"]`
+        );
 
         const searchTerm = page.dataset.searchTerm?.trim() ?? "";
-
         const matchesSearch = !searchTerm ||
             child.name.toLocaleLowerCase().includes(
                 searchTerm.toLocaleLowerCase()
             );
 
         if (!matchesSearch) {
-            currentRow.remove();
-
+            tableRow?.remove();
+            mobileCard?.remove();
             updateChildrenCount(-1);
             updateRowNumbers();
+            updateMobileCardNumbers();
             showEmptyState();
-
-            currentRow = null;
+            currentChildId = null;
             return;
         }
 
-        currentRow.dataset.childName = child.name;
-
-        currentRow.cells[1].textContent = child.name;
-
         const schoolStageSelect = form.elements.namedItem("SchoolStage");
-
-        currentRow.cells[2].textContent =
+        const schoolStageLabel =
             schoolStageSelect.selectedOptions[0]?.textContent.trim() ?? "";
 
-        const pointsBadge = currentRow.cells[3].querySelector(".badge");
+        if (tableRow) {
+            tableRow.dataset.childName = child.name;
+            tableRow.cells[1].textContent = child.name;
+            tableRow.cells[2].textContent = schoolStageLabel;
 
-        if (pointsBadge) {
-            pointsBadge.textContent = child.totalPoints ?? 0;
+            const pointsBadge = tableRow.cells[3].querySelector(".badge");
+            if (pointsBadge) {
+                pointsBadge.textContent = child.totalPoints ?? 0;
+            }
+
+            reorderElement(tableRow, tableBody, "tr[data-child-id]");
         }
 
-        reorderRow(currentRow);
+        if (mobileCard) {
+            mobileCard.dataset.childName = child.name;
+            mobileCard.querySelector(".child-mobile-name").textContent = child.name;
+            mobileCard.querySelector(".child-mobile-school-stage").textContent = schoolStageLabel;
+            mobileCard.querySelector(".child-mobile-points span").textContent = child.totalPoints ?? 0;
+            reorderElement(mobileCard, mobileList, ".child-mobile-card");
+        }
+
         updateRowNumbers();
+        updateMobileCardNumbers();
     }
 
-    function reorderRow(row) {
-        const rows = Array.from(
-            tableBody.querySelectorAll("tr[data-child-id]")
-        ).filter(existingRow => existingRow !== row);
+    function reorderElement(element, container, selector) {
+        const existingElements = Array.from(
+            container.querySelectorAll(selector)
+        ).filter(item => item !== element);
 
-        const nextRow = rows.find(existingRow =>
-            row.dataset.childName.localeCompare(
-                existingRow.dataset.childName,
+        const nextElement = existingElements.find(item =>
+            element.dataset.childName.localeCompare(
+                item.dataset.childName,
                 "ar"
             ) < 0
         );
 
-        if (nextRow) {
-            tableBody.insertBefore(row, nextRow);
+        if (nextElement) {
+            container.insertBefore(element, nextElement);
         } else {
-            tableBody.appendChild(row);
+            container.appendChild(element);
         }
     }
 
@@ -532,6 +633,14 @@ function initializeEditChild() {
             .querySelectorAll("tr[data-child-id]")
             .forEach((row, index) => {
                 row.cells[0].textContent = index + 1;
+            });
+    }
+
+    function updateMobileCardNumbers() {
+        mobileList
+            .querySelectorAll(".child-mobile-card")
+            .forEach((card, index) => {
+                card.querySelector(".child-mobile-index").textContent = index + 1;
             });
     }
 
@@ -584,6 +693,26 @@ function initializeEditChild() {
         row.appendChild(cell);
 
         tableBody.appendChild(row);
+
+        if (!mobileList.querySelector("#emptyChildrenMobileMessage")) {
+            const mobileEmpty = document.createElement("div");
+            mobileEmpty.id = "emptyChildrenMobileMessage";
+            mobileEmpty.className = "children-mobile-empty";
+
+            const icon = document.createElement("i");
+            icon.className = "bi bi-people";
+
+            const mobileHeading = document.createElement("h6");
+            mobileHeading.className = "fw-bold mb-1";
+            mobileHeading.textContent = title;
+
+            const mobileDescription = document.createElement("p");
+            mobileDescription.className = "small text-muted mb-0";
+            mobileDescription.textContent = hint;
+
+            mobileEmpty.append(icon, mobileHeading, mobileDescription);
+            mobileList.appendChild(mobileEmpty);
+        }
     }
 
     function showValidationErrors(errors) {

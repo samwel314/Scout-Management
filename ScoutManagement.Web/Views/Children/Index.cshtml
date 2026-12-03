@@ -20,13 +20,15 @@
      class="container-fluid"
      data-operation-failed="@Localizer["OperationFailed"]"
      data-search-term="@search" data-child-details-url-template="@Url.Action("Details", "Children", new { id = "__id__" })"
-data-child-update-url-template="@Url.Action("Update", "Children", new { id = "__id__" })" data-child-profile-url-template="@Url.Action("Profile", "Children", new { id = "__id__" })" data-view-profile-label="@Localizer["Children.ViewProfile"]" data-no-children="@Localizer["Children.NoChildren"]"
+data-child-update-url-template="@Url.Action("Update", "Children", new { id = "__id__" })" data-no-children="@Localizer["Children.NoChildren"]"
 data-no-results="@Localizer["Children.NoResults"]"
 data-no-results-hint="@Localizer["Children.NoResultsHint"]"
-data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
+data-no-children-hint="@Localizer["Children.NoChildrenHint"]"
+     data-edit-label="@Localizer["Edit"]"
+     data-total-points-label="@Localizer["Children.TotalPoints"]">
 
     <!-- Page Header -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div class="children-page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
         <div>
             <div class="d-flex align-items-center gap-2 mb-2">
@@ -56,7 +58,7 @@ data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
         </div>
 
         <button type="button"
-                class="btn btn-primary"
+                class="btn btn-primary children-add-button"
                 data-bs-toggle="modal"
                 data-bs-target="#createChildModal">
 
@@ -72,7 +74,7 @@ data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
 
         <div class="card-header bg-white border-0 py-3">
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="children-toolbar d-flex flex-wrap justify-content-between align-items-center gap-3">
 
                 <div>
                     <h6 class="fw-bold mb-1">
@@ -91,7 +93,7 @@ data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
                 <form asp-controller="Children"
                       asp-action="Index"
                       method="get"
-                      class="d-flex gap-2">
+                      class="children-search-form d-flex gap-2">
 
                     <input type="hidden"
                            name="stageId"
@@ -124,8 +126,74 @@ data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
 
         </div>
 
-        <!-- Children Table -->
-        <div class="table-responsive">
+        <!-- Mobile Children Cards -->
+        <div class="children-mobile-list" id="childrenMobileList">
+            @if (Model.Count == 0)
+            {
+                <div class="children-mobile-empty" id="emptyChildrenMobileMessage">
+                    <i class="bi bi-people"></i>
+                    <h6 class="fw-bold mb-1">
+                        @if (!string.IsNullOrWhiteSpace(search))
+                        {
+                            @Localizer["Children.NoResults"]
+                        }
+                        else
+                        {
+                            @Localizer["Children.NoChildren"]
+                        }
+                    </h6>
+                    <p class="small text-muted mb-0">
+                        @if (!string.IsNullOrWhiteSpace(search))
+                        {
+                            @Localizer["Children.NoResultsHint"]
+                        }
+                        else
+                        {
+                            @Localizer["Children.NoChildrenHint"]
+                        }
+                    </p>
+                </div>
+            }
+            else
+            {
+                @for (var i = 0; i < Model.Count; i++)
+                {
+                    var child = Model[i];
+                    <article class="child-mobile-card" data-child-id="@child.Id" data-child-name="@child.Name">
+                        <div class="child-mobile-card-main">
+                            <div class="child-mobile-avatar" aria-hidden="true">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <div class="child-mobile-identity">
+                                <h6 class="child-mobile-name">@child.Name</h6>
+                                <span class="child-mobile-school-stage">
+                                    @Localizer[$"SchoolStage.{child.SchoolStage}"]
+                                </span>
+                            </div>
+                            <span class="child-mobile-index">@(i + 1)</span>
+                        </div>
+                        <div class="child-mobile-card-footer">
+                            <div class="child-mobile-points">
+                                <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                <span>@child.TotalPoints</span>
+                                <small>@Localizer["Children.TotalPoints"]</small>
+                            </div>
+                            <button type="button"
+                                    class="btn btn-outline-primary child-mobile-edit edit-child-btn"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#editChildModal"
+                                    data-child-id="@child.Id">
+                                <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                                @Localizer["Edit"]
+                            </button>
+                        </div>
+                    </article>
+                }
+            }
+        </div>
+
+        <!-- Desktop Children Table -->
+        <div class="table-responsive children-desktop-table">
 
             <table class="table align-middle mb-0">
 
@@ -206,24 +274,16 @@ data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
         </td>
 
         <td class="text-center">
-            <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a asp-controller="Children"
-                   asp-action="Profile"
-                   asp-route-id="@child.Id"
-                   class="btn btn-sm btn-outline-info">
-                    <i class="bi bi-person-vcard me-1"></i>
-                    @Localizer["Children.ViewProfile"]
-                </a>
+            <button type="button"
+                    class="btn btn-sm btn-outline-primary edit-child-btn"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editChildModal"
+                    data-child-id="@child.Id">
 
-                <button type="button"
-                        class="btn btn-sm btn-outline-primary edit-child-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#editChildModal"
-                        data-child-id="@child.Id">
-                    <i class="bi bi-pencil-square"></i>
-                    @Localizer["Edit"]
-                </button>
-            </div>
+                <i class="bi bi-pencil-square"></i>
+                @Localizer["Edit"]
+
+            </button>
         </td>
 
     </tr>

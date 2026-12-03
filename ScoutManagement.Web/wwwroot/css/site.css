@@ -1,4 +1,3 @@
-
 :root {
     --primary: #202c40;
     --primary-light: #2b3b54;
@@ -234,7 +233,6 @@ a {
 ========================= */
 
 @media (max-width: 991.98px) {
-
     .sidebar {
         transform: translateX(100%);
         transition: transform .25s ease;
@@ -286,7 +284,6 @@ a {
 }
 
 @media (max-width: 575.98px) {
-
     .topbar {
         padding: 0 13px;
     }
@@ -318,5 +315,654 @@ a {
         flex-direction: column;
         text-align: center;
         gap: 5px;
+    }
+}
+
+/* =========================
+   Children page - responsive layout
+========================= */
+
+.children-mobile-list {
+    display: none;
+}
+
+.children-mobile-card {
+    padding: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(32, 44, 64, .04);
+}
+
+.child-mobile-card-main,
+.child-mobile-card-footer {
+    display: flex;
+    align-items: center;
+}
+
+.child-mobile-card-main {
+    gap: 12px;
+}
+
+.child-mobile-avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #f1e8d8;
+    color: #9b753c;
+    font-size: 20px;
+}
+
+.child-mobile-identity {
+    min-width: 0;
+    flex: 1;
+}
+
+.child-mobile-name {
+    margin: 0 0 4px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.child-mobile-school-stage {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.child-mobile-index {
+    min-width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f4f2ed;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.child-mobile-card-footer {
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.child-mobile-points {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+    .child-mobile-points i {
+        color: var(--accent-hover);
+        font-size: 12px;
+    }
+
+    .child-mobile-points small {
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+.child-mobile-edit {
+    min-height: 40px;
+    padding: 7px 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+}
+
+.children-mobile-empty {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+    .children-mobile-empty > i {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 30px;
+    }
+
+@media (max-width: 575.98px) {
+    .children-page-header {
+        align-items: stretch !important;
+        gap: 14px !important;
+        margin-bottom: 18px !important;
+    }
+
+        .children-page-header > div {
+            min-width: 0;
+        }
+
+        .children-page-header h3 {
+            font-size: 20px;
+        }
+
+        .children-page-header p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+    .children-add-button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    #childrenPage > .card {
+        border-radius: 13px;
+    }
+
+        #childrenPage > .card > .card-header {
+            padding: 15px !important;
+        }
+
+    .children-toolbar {
+        align-items: stretch !important;
+        gap: 13px !important;
+    }
+
+    .children-search-form {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px !important;
+    }
+
+        .children-search-form input {
+            min-width: 0;
+            min-height: 43px;
+            font-size: 13px;
+        }
+
+        .children-search-form button,
+        .children-search-form a {
+            min-height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .children-search-form a {
+            grid-column: 1 / -1;
+        }
+
+    .children-desktop-table {
+        display: none;
+    }
+
+    .children-mobile-list {
+        display: grid;
+        gap: 10px;
+        padding: 0 12px 14px;
+    }
+}
+
+@media (min-width: 576px) {
+    .children-mobile-list {
+        display: none !important;
+    }
+}
+
+/* =========================
+   Child forms - mobile modal
+   Keep the form inside the viewport and keep actions reachable.
+========================= */
+
+@media (max-width: 575.98px) {
+    .child-form-modal .modal-dialog {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        min-height: 100%;
+        margin: 0;
+        align-items: stretch;
+    }
+
+    .child-form-modal .modal-content {
+        height: 100%;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .child-form-modal form {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .child-form-modal .modal-header {
+        flex: 0 0 auto;
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .child-form-modal .modal-title {
+        font-size: 16px;
+    }
+
+    .child-form-modal .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 14px 16px 18px;
+    }
+
+        .child-form-modal .modal-body .row {
+            --bs-gutter-x: 12px;
+            --bs-gutter-y: 12px;
+        }
+
+    .child-form-modal .form-label {
+        margin-bottom: 4px;
+        font-size: 12px;
+    }
+
+    .child-form-modal .form-control,
+    .child-form-modal .form-select {
+        min-height: 42px;
+        padding: 8px 11px;
+        font-size: 14px;
+        border-radius: 9px;
+    }
+
+    .child-form-modal textarea.form-control {
+        min-height: 76px;
+        resize: vertical;
+    }
+
+    .child-form-modal .modal-footer {
+        flex: 0 0 auto;
+        gap: 8px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+    }
+
+        .child-form-modal .modal-footer .btn {
+            min-height: 42px;
+            min-width: 92px;
+            flex: 1 1 0;
+            margin: 0;
+            font-size: 13px;
+        }
+
+    .child-form-modal .text-danger.small {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}
+
+/* =========================
+   Sessions - responsive layout
+========================= */
+
+.session-details-page {
+    min-width: 0;
+}
+
+.session-attendance-mobile,
+.session-activities-mobile {
+    display: none;
+}
+
+.session-attendance-card,
+.session-activity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(32, 44, 64, .04);
+}
+
+    .session-attendance-card + .session-attendance-card,
+    .session-activity-card + .session-activity-card {
+        margin-top: 10px;
+    }
+
+.session-attendance-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.session-attendance-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.session-attendance-index {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f4f2ed;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-attendance-child-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.session-attendance-child-name {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.session-attendance-school-stage {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.session-attendance-card-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.session-attendance-detail {
+    min-width: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #f8f7f4;
+    border-radius: 9px;
+}
+
+    .session-attendance-detail span {
+        color: var(--text-secondary);
+        font-size: 11px;
+    }
+
+    .session-attendance-detail strong {
+        color: var(--text-primary);
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+.session-attendance-card .js-toggle-attendance {
+    min-height: 43px;
+    font-size: 13px;
+}
+
+.session-activity-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.session-activity-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.session-activity-label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.session-activity-child-name {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.session-activity-points {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #edf7ef;
+    color: #267a3c;
+    font-size: 13px;
+    font-weight: 800;
+    direction: ltr;
+}
+
+.session-activity-card-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+    .session-activity-card-body > div {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .session-activity-card-body strong {
+        color: var(--text-primary);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+.session-activity-card .js-remove-session-activity {
+    min-height: 42px;
+    margin-top: 13px;
+    font-size: 12px;
+}
+
+.session-activities-empty {
+    padding: 28px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 13px;
+}
+
+    .session-activities-empty i {
+        font-size: 28px;
+    }
+
+.session-info-item {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    .session-page-header {
+        align-items: stretch !important;
+        gap: 14px !important;
+        margin-bottom: 18px !important;
+    }
+
+        .session-page-header h3 {
+            font-size: 20px;
+        }
+
+        .session-page-header p {
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+    .session-header-actions {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+        .session-header-actions .btn {
+            min-height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding-inline: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+    .session-info-card,
+    .session-timer-card,
+    .session-section-card {
+        border-radius: 13px;
+    }
+
+    .session-details-page .card-body {
+        padding: 16px !important;
+    }
+
+    .session-info-card h4 {
+        font-size: 18px;
+    }
+
+    .session-info-item {
+        padding: 12px !important;
+    }
+
+        .session-info-item .fw-semibold {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+    .session-timer-card .card-body {
+        padding: 28px 12px !important;
+    }
+
+    .session-timer-card .display-3 {
+        font-size: clamp(2.3rem, 11vw, 3.3rem);
+    }
+
+    .session-section-header {
+        align-items: flex-start !important;
+    }
+
+        .session-section-header h5 {
+            font-size: 16px;
+        }
+
+        .session-section-header p {
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+    .session-attendance-counts {
+        width: 100%;
+    }
+
+        .session-attendance-counts .badge {
+            flex: 1 1 0;
+            padding: 8px 6px;
+            font-size: 11px !important;
+            text-align: center;
+        }
+
+    .session-attendance-desktop,
+    .session-activities-desktop {
+        display: none;
+    }
+
+    .session-attendance-mobile,
+    .session-activities-mobile {
+        display: block;
+    }
+
+    #sessionActivityForm {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+        #sessionActivityForm > div {
+            width: 100%;
+        }
+
+        #sessionActivityForm .form-label {
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        #sessionActivityForm .form-select {
+            min-height: 44px;
+            font-size: 13px;
+        }
+
+    #recordSessionActivityButton {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    #markAttendanceFirstMessage {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .session-details-page .modal-dialog {
+        margin: 12px;
+    }
+
+    .session-details-page .modal-content {
+        border-radius: 13px;
+    }
+
+    .session-details-page .modal-footer {
+        gap: 8px;
+    }
+
+        .session-details-page .modal-footer .btn {
+            min-height: 42px;
+            flex: 1 1 0;
+            margin: 0;
+        }
+}
+
+@media (max-width: 380px) {
+    .session-header-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .session-attendance-card-header {
+        flex-wrap: wrap;
+    }
+
+    .session-activity-card-body {
+        grid-template-columns: 1fr;
     }
 }
