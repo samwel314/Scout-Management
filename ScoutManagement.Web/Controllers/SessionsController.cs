@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using ScoutManagement.Application.Common.Results;
+using ScoutManagement.Application.Activities.DTOs;
+using ScoutManagement.Application.Activities.Interfaces;
 using ScoutManagement.Application.Sessions.DTOs;
 using ScoutManagement.Application.Sessions.Interfaces;
 using ScoutManagement.Application.Stages.Interfaces;
@@ -19,16 +21,23 @@ public sealed class SessionsController : Controller
     private readonly IStringLocalizer<SharedResource> _localizer;
     private readonly ILogger<SessionsController> _logger;
     private readonly ISessionAttendanceService _sessionAttendanceService;
+    private readonly IActivityService _activityService;
+    private readonly ISessionActivityService _sessionActivityService;
+
     public SessionsController(
         ISessionService sessionService,
         IStageService stageService,
         ISessionAttendanceService sessionAttendanceService,
+        IActivityService activityService,
+        ISessionActivityService sessionActivityService,
         IStringLocalizer<SharedResource> localizer,
         ILogger<SessionsController> logger)
     {
         _sessionService = sessionService;
         _stageService = stageService;
         _sessionAttendanceService = sessionAttendanceService;
+        _activityService = activityService;
+        _sessionActivityService = sessionActivityService;
         _localizer = localizer;
         _logger = logger;
     }
@@ -100,6 +109,23 @@ public sealed class SessionsController : Controller
             return HandleFailure(attendanceResult.Error);
 
         ViewBag.AttendanceRoster = attendanceResult.Value;
+
+        var activitiesResult = await _activityService.GetAllAsync(
+            true,
+            cancellationToken);
+
+        if (!activitiesResult.IsSuccess || activitiesResult.Value is null)
+            return HandleFailure(activitiesResult.Error);
+
+        var sessionActivitiesResult = await _sessionActivityService.GetBySessionAsync(
+            id,
+            cancellationToken);
+
+        if (!sessionActivitiesResult.IsSuccess || sessionActivitiesResult.Value is null)
+            return HandleFailure(sessionActivitiesResult.Error);
+
+        ViewBag.ActiveActivities = activitiesResult.Value;
+        ViewBag.SessionActivities = sessionActivitiesResult.Value;
 
         var referenceTime = result.Value.CompletedAt ?? DateTime.Now;
 
@@ -176,6 +202,71 @@ public sealed class SessionsController : Controller
     }
     [HttpPost]
     [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RecordActivity(
+        Guid id,
+        Guid childId,
+        Guid activityId,
+        CancellationToken cancellationToken)
+    {
+        if (id == Guid.Empty || childId == Guid.Empty || activityId == Guid.Empty)
+        {
+            return BadRequest(new AjaxResponse
+            {
+                IsSuccess = false,
+                Message = _localizer["OperationFailed"].Value
+            });
+        }
+
+        var result = await _sessionActivityService.RecordAsync(
+            id,
+            childId,
+            activityId,
+            cancellationToken);
+
+        if (!result.IsSuccess || result.Value is null)
+            return HandleFailure(result.Error);
+
+        return Ok(new AjaxResponse
+        {
+            IsSuccess = true,
+            Message = _localizer["SessionActivities.Recorded"].Value,
+            Data = result.Value
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveActivity(
+        Guid id,
+        Guid recordId,
+        CancellationToken cancellationToken)
+    {
+        if (id == Guid.Empty || recordId == Guid.Empty)
+        {
+            return BadRequest(new AjaxResponse
+            {
+                IsSuccess = false,
+                Message = _localizer["OperationFailed"].Value
+            });
+        }
+
+        var result = await _sessionActivityService.RemoveAsync(
+            id,
+            recordId,
+            cancellationToken);
+
+        if (!result.IsSuccess)
+            return HandleFailure(result.Error);
+
+        return Ok(new AjaxResponse
+        {
+            IsSuccess = true,
+            Message = _localizer["SessionActivities.Removed"].Value
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> SetAttendance(
     Guid id,
     Guid childId,
@@ -196,7 +287,18 @@ public sealed class SessionsController : Controller
             cancellationToken);
 
         if (!result.IsSuccess || result.Value is null)
+        {
+            if (!isPresent && result.Error == ResultError.Conflict)
+            {
+                return StatusCode(StatusCodes.Status409Conflict, new AjaxResponse
+                {
+                    IsSuccess = false,
+                    Message = _localizer["Attendance.RemoveActivitiesFirst"].Value
+                });
+            }
+
             return HandleFailure(result.Error);
+        }
 
         return Ok(new AjaxResponse
         {

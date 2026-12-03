@@ -1,4 +1,4 @@
-
+﻿
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using ScoutManagement.Application.Children.DTOs;
@@ -73,6 +73,45 @@ public sealed class ChildrenController : Controller
         }
 
         return View(childrenResult.Value);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Profile(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        if (id == Guid.Empty)
+            return BadRequest();
+
+        var childResult = await _childService.GetDetailsAsync(
+            id,
+            cancellationToken);
+
+        if (!childResult.IsSuccess || childResult.Value is null)
+            return NotFound(_localizer["Children.NotFound"].Value);
+
+        var performance = await _childService.GetPerformanceAsync(
+            id,
+            cancellationToken);
+
+        if (performance is null)
+            return NotFound(_localizer["Children.NotFound"].Value);
+
+        var sessionHistory = await _childService.GetSessionHistoryAsync(
+            id,
+            cancellationToken);
+
+        var pointHistory = await _childService.GetPointHistoryAsync(
+            id,
+            cancellationToken);
+
+        var model = new ScoutManagement.Web.Models.Children.ChildProfileViewModel(
+            childResult.Value,
+            performance,
+            sessionHistory,
+            pointHistory);
+
+        return View(model);
     }
 
     [HttpGet]

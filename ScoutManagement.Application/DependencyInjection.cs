@@ -24,6 +24,7 @@ namespace ScoutManagement.Application
             services.AddScoped<IActivityService, ActivityService>();
             services.AddScoped<ISessionService, SessionService>();
             services.AddScoped<ISessionAttendanceService, SessionAttendanceService>();
+            services.AddScoped<ISessionActivityService, SessionActivityService>();
             services.Configure<AttendanceSettings>(configuration.GetSection(AttendanceSettings.SectionName));
             return services;
         }

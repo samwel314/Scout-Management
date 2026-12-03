@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:schema id="root">
     <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -280,16 +280,6 @@
 	<data name="Activities.PointsRange">
 		<value>Points must be greater than zero.</value>
 	</data>
-
-	<data name="Activities.NameRequired" xml:space="preserve">
-  <value>Activity name is required.</value>
-</data>
-	<data name="Activities.NameMaxLength" xml:space="preserve">
-  <value>Activity name must not exceed 100 characters.</value>
-</data>
-	<data name="Activities.PointsRange" xml:space="preserve">
-  <value>Points must be greater than zero.</value>
-</data>
 	<data name="ActivityCreated" xml:space="preserve">
   <value>Activity created successfully.</value>
 </data>
@@ -515,4 +505,119 @@
 	<data name="Attendance.MarkedAbsent" xml:space="preserve">
     <value>Attendance cancelled successfully</value>
 </data>
+
+	<data name="Sessions.CompleteSession" xml:space="preserve">
+		<value>Complete Session</value>
+	</data>
+	<data name="Sessions.CompleteConfirm" xml:space="preserve">
+		<value>Are you sure you want to complete this session? Attendance and activities can no longer be changed afterward.</value>
+	</data>
+	<data name="Sessions.CompletionAvailableAfterOneHour" xml:space="preserve">
+		<value>The session can be completed after at least one full hour.</value>
+	</data>
+	<data name="Sessions.CompletionAvailable" xml:space="preserve">
+		<value>One hour has passed. You can complete the session now.</value>
+	</data>
+	<data name="SessionActivities.Title" xml:space="preserve">
+		<value>Session Activities and Child Points</value>
+	</data>
+	<data name="SessionActivities.Description" xml:space="preserve">
+		<value>Record each activity a child participates in and the points earned.</value>
+	</data>
+	<data name="SessionActivities.Child" xml:space="preserve">
+		<value>Present Child</value>
+	</data>
+	<data name="SessionActivities.Activity" xml:space="preserve">
+		<value>Activity</value>
+	</data>
+	<data name="SessionActivities.Record" xml:space="preserve">
+		<value>Record Activity</value>
+	</data>
+	<data name="SessionActivities.RecordedAt" xml:space="preserve">
+		<value>Recorded At</value>
+	</data>
+	<data name="SessionActivities.NoRecords" xml:space="preserve">
+		<value>No activities have been recorded in this session yet.</value>
+	</data>
+	<data name="SessionActivities.MarkAttendanceFirst" xml:space="preserve">
+		<value>Mark the child present before recording an activity.</value>
+	</data>
+	<data name="SessionActivities.NoActiveActivities" xml:space="preserve">
+		<value>There are no active activities available to record.</value>
+	</data>
+	<data name="SessionActivities.Recorded" xml:space="preserve">
+		<value>Activity recorded and points awarded successfully.</value>
+	</data>
+	<data name="SessionActivities.Removed" xml:space="preserve">
+		<value>Activity record removed and its points reversed.</value>
+	</data>
+	<data name="SessionActivities.Remove" xml:space="preserve">
+		<value>Remove Record</value>
+	</data>
+	<data name="SessionActivities.RemoveConfirm" xml:space="preserve">
+		<value>Do you want to remove this activity record and reverse its points?</value>
+	</data>
+	<data name="Children.ProfileTitle" xml:space="preserve">
+		<value>Child Profile</value>
+	</data>
+	<data name="Children.ProfileDescription" xml:space="preserve">
+		<value>Personal information, attendance, activities, and points history.</value>
+	</data>
+	<data name="Children.BackToChildren" xml:space="preserve">
+		<value>Back to Children</value>
+	</data>
+	<data name="Children.PersonalInfo" xml:space="preserve">
+		<value>Personal Information</value>
+	</data>
+	<data name="Children.YearsOld" xml:space="preserve">
+		<value>years old</value>
+	</data>
+	<data name="Children.ViewProfile" xml:space="preserve">
+		<value>Profile</value>
+	</data>
+	<data name="Children.TotalSessions" xml:space="preserve">
+		<value>Total Sessions</value>
+	</data>
+	<data name="Children.AttendedSessions" xml:space="preserve">
+		<value>Attended Sessions</value>
+	</data>
+	<data name="Children.AttendanceRate" xml:space="preserve">
+		<value>Attendance Rate</value>
+	</data>
+	<data name="Children.ActivitiesCount" xml:space="preserve">
+		<value>Activity Records</value>
+	</data>
+	<data name="Children.SessionHistory" xml:space="preserve">
+		<value>Session and Attendance History</value>
+	</data>
+	<data name="Children.NoSessionHistory" xml:space="preserve">
+		<value>No session history is available for this child.</value>
+	</data>
+	<data name="Children.PointHistory" xml:space="preserve">
+		<value>Points History</value>
+	</data>
+	<data name="Children.PointHistoryDescription" xml:space="preserve">
+		<value>Points earned through attendance and activities.</value>
+	</data>
+	<data name="Children.NoPointHistory" xml:space="preserve">
+		<value>No points have been recorded for this child yet.</value>
+	</data>
+	<data name="Children.RecordedAt" xml:space="preserve">
+		<value>Recorded At</value>
+	</data>
+	<data name="Children.PointSource" xml:space="preserve">
+		<value>Points Source</value>
+	</data>
+	<data name="Children.PointDetails" xml:space="preserve">
+		<value>Details</value>
+	</data>
+	<data name="Children.AttendancePoint" xml:space="preserve">
+		<value>Attendance Points</value>
+	</data>
+	<data name="Children.ActivityPoint" xml:space="preserve">
+		<value>Activity Points</value>
+	</data>
+	<data name="Attendance.RemoveActivitiesFirst" xml:space="preserve">
+		<value>Attendance cannot be cancelled while the child has recorded activities. Remove those activity records first.</value>
+	</data>
 </root>

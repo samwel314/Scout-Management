@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:schema id="root">
     <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -282,54 +282,6 @@
 	<data name="Common.Clear">
 		<value>مسح البحث</value>
 	</data>
-	<data name="SchoolStage.Nursery">
-		<value>حضانة</value>
-	</data>
-	<data name="SchoolStage.FirstPrimary">
-		<value>أولى ابتدائي</value>
-	</data>
-	<data name="SchoolStage.SecondPrimary">
-		<value>تانية ابتدائي</value>
-	</data>
-	<data name="SchoolStage.ThirdPrimary">
-		<value>تالتة ابتدائي</value>
-	</data>
-	<data name="SchoolStage.FourthPrimary">
-		<value>رابعة ابتدائي</value>
-	</data>
-	<data name="SchoolStage.FifthPrimary">
-		<value>خامسة ابتدائي</value>
-	</data>
-	<data name="SchoolStage.SixthPrimary">
-		<value>سادسة ابتدائي</value>
-	</data>
-	<data name="SchoolStage.FirstPreparatory">
-		<value>أولى إعدادي</value>
-	</data>
-	<data name="SchoolStage.SecondPreparatory">
-		<value>تانية إعدادي</value>
-	</data>
-	<data name="SchoolStage.ThirdPreparatory">
-		<value>تالتة إعدادي</value>
-	</data>
-	<data name="SchoolStage.FirstSecondary">
-		<value>أولى ثانوي</value>
-	</data>
-	<data name="SchoolStage.SecondSecondary">
-		<value>تانية ثانوي</value>
-	</data>
-	<data name="SchoolStage.ThirdSecondary">
-		<value>تالتة ثانوي</value>
-	</data>
-	<data name="SchoolStage.University">
-		<value>جامعة</value>
-	</data>
-	<data name="Children.StageRequired">
-		<value>يجب اختيار المرحلة الدراسية.</value>
-	</data>
-	<data name="Children.DateOfBirthFuture">
-		<value>يجب إدخال تاريخ ميلاد صحيح.</value>
-	</data>
 	<data name="Activities.NameRequired">
 		<value>اسم النشاط مطلوب.</value>
 	</data>
@@ -339,16 +291,6 @@
 	<data name="Activities.PointsRange">
 		<value>النقاط يجب أن تكون أكبر من صفر.</value>
 	</data>
-
-	<data name="Activities.NameRequired" xml:space="preserve">
-  <value>اسم النشاط مطلوب.</value>
-</data>
-	<data name="Activities.NameMaxLength" xml:space="preserve">
-  <value>اسم النشاط يجب ألا يزيد عن 100 حرف.</value>
-</data>
-	<data name="Activities.PointsRange" xml:space="preserve">
-  <value>النقاط يجب أن تكون أكبر من صفر.</value>
-</data>
 	<data name="ActivityCreated" xml:space="preserve">
   <value>تمت إضافة النشاط بنجاح.</value>
 </data>
@@ -579,4 +521,119 @@
 	<data name="Attendance.MarkedAbsent" xml:space="preserve">
     <value>تم إلغاء الحضور بنجاح</value>
 </data>
+
+	<data name="Sessions.CompleteSession" xml:space="preserve">
+		<value>إنهاء الاجتماع</value>
+	</data>
+	<data name="Sessions.CompleteConfirm" xml:space="preserve">
+		<value>هل أنت متأكد من إنهاء الاجتماع؟ بعد الإنهاء لن تتمكن من تعديل الحضور أو الأنشطة.</value>
+	</data>
+	<data name="Sessions.CompletionAvailableAfterOneHour" xml:space="preserve">
+		<value>يمكن إنهاء الاجتماع بعد مرور ساعة كاملة من وقت بدايته.</value>
+	</data>
+	<data name="Sessions.CompletionAvailable" xml:space="preserve">
+		<value>مرّت ساعة على بداية الاجتماع، ويمكنك إنهاؤه الآن.</value>
+	</data>
+	<data name="SessionActivities.Title" xml:space="preserve">
+		<value>أنشطة الاجتماع ونقاط الأطفال</value>
+	</data>
+	<data name="SessionActivities.Description" xml:space="preserve">
+		<value>سجّل الأنشطة التي شارك فيها كل مخدوم والنقاط التي حصل عليها.</value>
+	</data>
+	<data name="SessionActivities.Child" xml:space="preserve">
+		<value>المخدوم الحاضر</value>
+	</data>
+	<data name="SessionActivities.Activity" xml:space="preserve">
+		<value>النشاط</value>
+	</data>
+	<data name="SessionActivities.Record" xml:space="preserve">
+		<value>تسجيل النشاط</value>
+	</data>
+	<data name="SessionActivities.RecordedAt" xml:space="preserve">
+		<value>وقت التسجيل</value>
+	</data>
+	<data name="SessionActivities.NoRecords" xml:space="preserve">
+		<value>لم يتم تسجيل أنشطة في هذا الاجتماع حتى الآن.</value>
+	</data>
+	<data name="SessionActivities.MarkAttendanceFirst" xml:space="preserve">
+		<value>سجّل حضور المخدوم أولًا حتى تتمكن من إضافة نشاط له.</value>
+	</data>
+	<data name="SessionActivities.NoActiveActivities" xml:space="preserve">
+		<value>لا توجد أنشطة مفعّلة يمكن تسجيلها حاليًا.</value>
+	</data>
+	<data name="SessionActivities.Recorded" xml:space="preserve">
+		<value>تم تسجيل النشاط وإضافة نقاطه بنجاح.</value>
+	</data>
+	<data name="SessionActivities.Removed" xml:space="preserve">
+		<value>تم حذف تسجيل النشاط واستبعاد نقاطه.</value>
+	</data>
+	<data name="SessionActivities.Remove" xml:space="preserve">
+		<value>حذف التسجيل</value>
+	</data>
+	<data name="SessionActivities.RemoveConfirm" xml:space="preserve">
+		<value>هل تريد حذف تسجيل هذا النشاط وإلغاء نقاطه؟</value>
+	</data>
+	<data name="Children.ProfileTitle" xml:space="preserve">
+		<value>الملف الشخصي للمخدوم</value>
+	</data>
+	<data name="Children.ProfileDescription" xml:space="preserve">
+		<value>البيانات الشخصية وسجل الحضور والأنشطة والنقاط.</value>
+	</data>
+	<data name="Children.BackToChildren" xml:space="preserve">
+		<value>العودة إلى قائمة المخدومين</value>
+	</data>
+	<data name="Children.PersonalInfo" xml:space="preserve">
+		<value>البيانات الشخصية</value>
+	</data>
+	<data name="Children.YearsOld" xml:space="preserve">
+		<value>سنة</value>
+	</data>
+	<data name="Children.ViewProfile" xml:space="preserve">
+		<value>الملف الشخصي</value>
+	</data>
+	<data name="Children.TotalSessions" xml:space="preserve">
+		<value>إجمالي الاجتماعات</value>
+	</data>
+	<data name="Children.AttendedSessions" xml:space="preserve">
+		<value>الاجتماعات التي حضرها</value>
+	</data>
+	<data name="Children.AttendanceRate" xml:space="preserve">
+		<value>نسبة الحضور</value>
+	</data>
+	<data name="Children.ActivitiesCount" xml:space="preserve">
+		<value>عدد مرات تسجيل الأنشطة</value>
+	</data>
+	<data name="Children.SessionHistory" xml:space="preserve">
+		<value>سجل الاجتماعات والحضور</value>
+	</data>
+	<data name="Children.NoSessionHistory" xml:space="preserve">
+		<value>لا يوجد سجل اجتماعات لهذا المخدوم حتى الآن.</value>
+	</data>
+	<data name="Children.PointHistory" xml:space="preserve">
+		<value>سجل النقاط</value>
+	</data>
+	<data name="Children.PointHistoryDescription" xml:space="preserve">
+		<value>تفاصيل النقاط التي حصل عليها من الحضور والأنشطة.</value>
+	</data>
+	<data name="Children.NoPointHistory" xml:space="preserve">
+		<value>لم يتم تسجيل نقاط لهذا المخدوم حتى الآن.</value>
+	</data>
+	<data name="Children.RecordedAt" xml:space="preserve">
+		<value>تاريخ ووقت التسجيل</value>
+	</data>
+	<data name="Children.PointSource" xml:space="preserve">
+		<value>مصدر النقاط</value>
+	</data>
+	<data name="Children.PointDetails" xml:space="preserve">
+		<value>التفاصيل</value>
+	</data>
+	<data name="Children.AttendancePoint" xml:space="preserve">
+		<value>نقاط الحضور</value>
+	</data>
+	<data name="Children.ActivityPoint" xml:space="preserve">
+		<value>نقاط النشاط</value>
+	</data>
+	<data name="Attendance.RemoveActivitiesFirst" xml:space="preserve">
+		<value>لا يمكن إلغاء حضور المخدوم بعد تسجيل أنشطة له. احذف الأنشطة المسجلة أولًا.</value>
+	</data>
 </root>

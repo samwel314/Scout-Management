@@ -68,7 +68,9 @@ public sealed class SessionAttendanceService : ISessionAttendanceService
             {
                 child.Id,
                 child.Name,
-                child.SchoolStage
+                child.SchoolStage,
+                child.PersonalPhoneNumber,
+                child.GuardianPhoneNumber
             })
             .ToListAsync(cancellationToken);
 
@@ -102,7 +104,9 @@ public sealed class SessionAttendanceService : ISessionAttendanceService
                     child.SchoolStage.ToString(),
                     attendance is not null,
                     attendance?.PointsAwarded,
-                    attendance?.AttendedAt);
+                    attendance?.AttendedAt,
+                    child.PersonalPhoneNumber,
+                    child.GuardianPhoneNumber);
             })
             .ToList();
 
@@ -160,7 +164,9 @@ public sealed class SessionAttendanceService : ISessionAttendanceService
                 child.Id,
                 child.Name,
                 child.StageId,
-                child.SchoolStage
+                child.SchoolStage,
+                child.PersonalPhoneNumber,
+                child.GuardianPhoneNumber
             })
             .FirstOrDefaultAsync(cancellationToken);
 
@@ -198,7 +204,9 @@ public sealed class SessionAttendanceService : ISessionAttendanceService
                         child.SchoolStage.ToString(),
                         true,
                         attendance.PointsAwarded,
-                        attendance.AttendedAt));
+                        attendance.AttendedAt,
+                        child.PersonalPhoneNumber,
+                        child.GuardianPhoneNumber));
             }
 
             if (_attendanceSettings.Points <= 0)
@@ -236,7 +244,23 @@ public sealed class SessionAttendanceService : ISessionAttendanceService
                     child.SchoolStage.ToString(),
                     true,
                     newAttendance.PointsAwarded,
-                    newAttendance.AttendedAt));
+                    newAttendance.AttendedAt,
+                    child.PersonalPhoneNumber,
+                    child.GuardianPhoneNumber));
+        }
+
+        // Do not leave activity points for a child whose attendance is removed.
+        var hasRecordedActivities = await _context.ChildActivities
+            .AnyAsync(
+                activity => activity.SessionId == sessionId &&
+                            activity.ChildId == childId,
+                cancellationToken);
+
+        if (hasRecordedActivities)
+        {
+            return Result<SessionAttendanceDto>.Failure(
+                ResultError.Conflict,
+                "Remove the child's recorded activities before cancelling attendance.");
         }
 
         // Remove attendance.
@@ -254,6 +278,8 @@ public sealed class SessionAttendanceService : ISessionAttendanceService
                 child.SchoolStage.ToString(),
                 false,
                 null,
-                null));
+                null,
+                child.PersonalPhoneNumber,
+                child.GuardianPhoneNumber));
     }
 }

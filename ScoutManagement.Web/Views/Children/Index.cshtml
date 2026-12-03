@@ -20,7 +20,7 @@
      class="container-fluid"
      data-operation-failed="@Localizer["OperationFailed"]"
      data-search-term="@search" data-child-details-url-template="@Url.Action("Details", "Children", new { id = "__id__" })"
-data-child-update-url-template="@Url.Action("Update", "Children", new { id = "__id__" })" data-no-children="@Localizer["Children.NoChildren"]"
+data-child-update-url-template="@Url.Action("Update", "Children", new { id = "__id__" })" data-child-profile-url-template="@Url.Action("Profile", "Children", new { id = "__id__" })" data-view-profile-label="@Localizer["Children.ViewProfile"]" data-no-children="@Localizer["Children.NoChildren"]"
 data-no-results="@Localizer["Children.NoResults"]"
 data-no-results-hint="@Localizer["Children.NoResultsHint"]"
 data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
@@ -206,16 +206,24 @@ data-no-children-hint="@Localizer["Children.NoChildrenHint"]">
         </td>
 
         <td class="text-center">
-            <button type="button"
-                    class="btn btn-sm btn-outline-primary edit-child-btn"
-                    data-bs-toggle="modal"
-                    data-bs-target="#editChildModal"
-                    data-child-id="@child.Id">
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a asp-controller="Children"
+                   asp-action="Profile"
+                   asp-route-id="@child.Id"
+                   class="btn btn-sm btn-outline-info">
+                    <i class="bi bi-person-vcard me-1"></i>
+                    @Localizer["Children.ViewProfile"]
+                </a>
 
-                <i class="bi bi-pencil-square"></i>
-                @Localizer["Edit"]
-
-            </button>
+                <button type="button"
+                        class="btn btn-sm btn-outline-primary edit-child-btn"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editChildModal"
+                        data-child-id="@child.Id">
+                    <i class="bi bi-pencil-square"></i>
+                    @Localizer["Edit"]
+                </button>
+            </div>
         </td>
 
     </tr>

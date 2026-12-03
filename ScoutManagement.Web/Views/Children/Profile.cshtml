@@ -1,0 +1,281 @@
+@using Microsoft.Extensions.Localization
+@using ScoutManagement.Web
+@model ScoutManagement.Web.Models.Children.ChildProfileViewModel
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Children.ProfileTitle"];
+
+    var child = Model.Child;
+    int? age = null;
+
+    if (child.DateOfBirth.HasValue)
+    {
+        var birthDate = child.DateOfBirth.Value.Date;
+        var today = DateTime.Today;
+        age = today.Year - birthDate.Year;
+        if (birthDate.Date > today.AddYears(-age.Value))
+        {
+            age--;
+        }
+    }
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-2">@Localizer["Children.ProfileTitle"]</h3>
+            <p class="text-muted mb-0">@Localizer["Children.ProfileDescription"]</p>
+        </div>
+
+        <a asp-controller="Children"
+           asp-action="Index"
+           asp-route-stageId="@child.StageId"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-right me-1"></i>
+            @Localizer["Children.BackToChildren"]
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <div class="text-muted small mb-2">@Localizer["Children.PersonalInfo"]</div>
+                    <h2 class="fw-bold mb-2">@child.Name</h2>
+                    <span class="badge bg-primary-subtle text-primary">
+                        @Localizer[$"SchoolStage.{child.SchoolStage}"]
+                    </span>
+                    <span class="badge bg-light text-dark">@child.StageName</span>
+                </div>
+
+                <div class="text-md-end">
+                    <div class="text-muted small">@Localizer["Children.TotalPoints"]</div>
+                    <div class="display-5 fw-bold text-primary">@child.TotalPoints</div>
+                    <div class="small text-muted">@Localizer["Activities.PointsSuffix"]</div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-4">
+                    <div class="border rounded-3 p-3 h-100">
+                        <div class="small text-muted mb-2">
+                            <i class="bi bi-calendar-heart me-1"></i>
+                            @Localizer["Children.DateOfBirth"]
+                        </div>
+                        <div class="fw-semibold">
+                            @if (child.DateOfBirth.HasValue)
+                            {
+                                @child.DateOfBirth.Value.ToString("dd/MM/yyyy")
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </div>
+                        @if (age.HasValue)
+                        {
+                            <div class="small text-muted mt-1">@age @Localizer["Children.YearsOld"]</div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <div class="border rounded-3 p-3 h-100">
+                        <div class="small text-muted mb-2">
+                            <i class="bi bi-telephone me-1"></i>
+                            @Localizer["Children.PersonalPhoneNumber"]
+                        </div>
+                        <div class="fw-semibold" dir="ltr">
+                            @(child.PersonalPhoneNumber ?? "—")
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <div class="border rounded-3 p-3 h-100">
+                        <div class="small text-muted mb-2">
+                            <i class="bi bi-telephone-forward me-1"></i>
+                            @Localizer["Children.GuardianPhoneNumber"]
+                        </div>
+                        <div class="fw-semibold" dir="ltr">
+                            @(child.GuardianPhoneNumber ?? "—")
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="border rounded-3 p-3 h-100">
+                        <div class="small text-muted mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>
+                            @Localizer["Children.Address"]
+                        </div>
+                        <div class="fw-semibold">@child.Address</div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(child.Notes))
+                {
+                    <div class="col-12">
+                        <div class="border rounded-3 p-3">
+                            <div class="small text-muted mb-2">
+                                <i class="bi bi-sticky me-1"></i>
+                                @Localizer["Children.Notes"]
+                            </div>
+                            <div class="fw-semibold">@child.Notes</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-muted mb-2">@Localizer["Children.TotalPoints"]</div>
+                    <div class="fs-3 fw-bold">@Model.Performance.TotalPoints</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-muted mb-2">@Localizer["Children.TotalSessions"]</div>
+                    <div class="fs-3 fw-bold">@Model.Performance.TotalSessions</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-muted mb-2">@Localizer["Children.AttendedSessions"]</div>
+                    <div class="fs-3 fw-bold">@Model.Performance.AttendedSessions</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="small text-muted mb-2">@Localizer["Children.ActivitiesCount"]</div>
+                    <div class="fs-3 fw-bold">@Model.Performance.ActivitiesCount</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white border-0 p-3">
+            <h5 class="fw-bold mb-1">@Localizer["Children.SessionHistory"]</h5>
+            <p class="text-muted small mb-0">
+                @Localizer["Children.AttendanceRate"]: @Model.Performance.AttendancePercentage.ToString("0.##")%
+            </p>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Localizer["Sessions.Date"]</th>
+                        <th>@Localizer["Attendance.Status"]</th>
+                        <th>@Localizer["Attendance.Points"]</th>
+                        <th>@Localizer["Children.TotalPoints"]</th>
+                        <th>@Localizer["Actions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.SessionHistory.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                @Localizer["Children.NoSessionHistory"]
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var session in Model.SessionHistory)
+                        {
+                            <tr>
+                                <td>@session.SessionDate.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @if (session.IsPresent)
+                                    {
+                                        <span class="badge bg-success-subtle text-success">@Localizer["Attendance.PresentStatus"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary">@Localizer["Attendance.AbsentStatus"]</span>
+                                    }
+                                </td>
+                                <td>@session.AttendancePoints</td>
+                                <td class="fw-semibold">@session.TotalPoints</td>
+                                <td>
+                                    <a asp-controller="Sessions"
+                                       asp-action="Details"
+                                       asp-route-id="@session.SessionId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        @Localizer["Sessions.ViewDetails"]
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 p-3">
+            <h5 class="fw-bold mb-1">@Localizer["Children.PointHistory"]</h5>
+            <p class="text-muted small mb-0">@Localizer["Children.PointHistoryDescription"]</p>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Localizer["Children.RecordedAt"]</th>
+                        <th>@Localizer["Sessions.Date"]</th>
+                        <th>@Localizer["Children.PointSource"]</th>
+                        <th>@Localizer["Children.PointDetails"]</th>
+                        <th>@Localizer["Attendance.Points"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.PointHistory.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                @Localizer["Children.NoPointHistory"]
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var point in Model.PointHistory)
+                        {
+                            <tr>
+                                <td>@point.CreatedAt.ToString("dd/MM/yyyy hh:mm tt")</td>
+                                <td>@point.SessionName</td>
+                                <td>
+                                    @if (point.IsAttendance)
+                                    {
+                                        <span class="badge bg-info-subtle text-info">@Localizer["Children.AttendancePoint"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-primary-subtle text-primary">@Localizer["Children.ActivityPoint"]</span>
+                                    }
+                                </td>
+                                <td>@(point.IsAttendance ? Localizer["Children.AttendancePoint"].Value : point.ActivityName)</td>
+                                <td class="fw-bold">+@point.Points</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

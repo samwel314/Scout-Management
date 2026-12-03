@@ -152,6 +152,17 @@ function initializeCreateChild() {
         const actionsCell = document.createElement("td");
         actionsCell.className = "text-center";
 
+        const actionsContainer = document.createElement("div");
+        actionsContainer.className = "d-flex justify-content-center gap-2 flex-wrap";
+
+        const profileLink = document.createElement("a");
+        profileLink.className = "btn btn-sm btn-outline-info";
+        profileLink.href = page.dataset.childProfileUrlTemplate.replace(
+            "__id__",
+            encodeURIComponent(child.id)
+        );
+        profileLink.textContent = page.dataset.viewProfileLabel;
+
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.className = "btn btn-sm btn-outline-primary edit-child-btn";
@@ -162,7 +173,8 @@ function initializeCreateChild() {
         editIcon.className = "bi bi-pencil-square";
 
         editButton.appendChild(editIcon);
-        actionsCell.appendChild(editButton);
+        actionsContainer.append(profileLink, editButton);
+        actionsCell.appendChild(actionsContainer);
 
         row.append(
             indexCell,
