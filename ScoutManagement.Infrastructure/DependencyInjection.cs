@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ScoutManagement.Application.Abstractions.Persistence;
 using ScoutManagement.Infrastructure.Persistence;
+using ScoutManagement.Infrastructure.Settings;
 
 namespace ScoutManagement.Infrastructure
 {
@@ -18,6 +19,10 @@ namespace ScoutManagement.Infrastructure
 
             services.AddScoped<IScoutManagementDbContext>(provider =>
                 provider.GetRequiredService<ScoutManagementDbContext>());
+
+
+
+            services.Configure<AttendanceSettings>(configuration.GetSection(AttendanceSettings.SectionName));
 
             return services;
         }

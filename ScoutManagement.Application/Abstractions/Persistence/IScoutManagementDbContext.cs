@@ -7,6 +7,11 @@ namespace ScoutManagement.Application.Abstractions.Persistence
     {
         DbSet<Stage> Stages { get; }
         DbSet<Child> Children { get; }
+
+        DbSet<Session> Sessions { get; }
+        DbSet<Activity> Activities { get; }
+        DbSet<Attendance> Attendances { get; }
+        DbSet<ChildActivity> ChildActivities { get; }
         Task<int> SaveChangesAsync(
             CancellationToken cancellationToken = default);
     }

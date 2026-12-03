@@ -22,6 +22,59 @@ namespace ScoutManagement.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.Activity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Activities_Name");
+
+                    b.ToTable("Activities", (string)null);
+                });
+
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.Attendance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("AttendedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PointsAwarded")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChildId");
+
+                    b.HasIndex("SessionId", "ChildId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Attendances_SessionId_ChildId");
+
+                    b.ToTable("Attendances", (string)null);
+                });
+
             modelBuilder.Entity("ScoutManagement.Domain.Entities.Child", b =>
                 {
                     b.Property<Guid>("Id")
@@ -65,6 +118,72 @@ namespace ScoutManagement.Infrastructure.Persistence.Migrations
                     b.ToTable("Children", (string)null);
                 });
 
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.ChildActivity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ChildId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PointsAwarded")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("RecordedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityId");
+
+                    b.HasIndex("ChildId");
+
+                    b.HasIndex("SessionId", "ChildId")
+                        .HasDatabaseName("IX_ChildActivities_SessionId_ChildId");
+
+                    b.ToTable("ChildActivities", (string)null);
+                });
+
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.Session", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("SessionDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("StageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StageId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Sessions_StageId_Running")
+                        .HasFilter("[Status] = 1");
+
+                    b.HasIndex("StageId", "SessionDate")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Sessions_StageId_SessionDate");
+
+                    b.ToTable("Sessions", (string)null);
+                });
+
             modelBuilder.Entity("ScoutManagement.Domain.Entities.Stage", b =>
                 {
                     b.Property<Guid>("Id")
@@ -80,7 +199,64 @@ namespace ScoutManagement.Infrastructure.Persistence.Migrations
                     b.ToTable("Stages", (string)null);
                 });
 
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.Attendance", b =>
+                {
+                    b.HasOne("ScoutManagement.Domain.Entities.Child", "Child")
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ScoutManagement.Domain.Entities.Session", "Session")
+                        .WithMany()
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Child");
+
+                    b.Navigation("Session");
+                });
+
             modelBuilder.Entity("ScoutManagement.Domain.Entities.Child", b =>
+                {
+                    b.HasOne("ScoutManagement.Domain.Entities.Stage", "Stage")
+                        .WithMany()
+                        .HasForeignKey("StageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Stage");
+                });
+
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.ChildActivity", b =>
+                {
+                    b.HasOne("ScoutManagement.Domain.Entities.Activity", "Activity")
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ScoutManagement.Domain.Entities.Child", "Child")
+                        .WithMany()
+                        .HasForeignKey("ChildId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ScoutManagement.Domain.Entities.Session", "Session")
+                        .WithMany()
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("Child");
+
+                    b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("ScoutManagement.Domain.Entities.Session", b =>
                 {
                     b.HasOne("ScoutManagement.Domain.Entities.Stage", "Stage")
                         .WithMany()

@@ -14,6 +14,11 @@ namespace ScoutManagement.Infrastructure.Persistence
 
         public DbSet<Stage> Stages => Set<Stage>();
         public DbSet<Child> Children => Set<Child>();
+
+        public DbSet<Session> Sessions => Set<Session>();
+        public DbSet<Activity> Activities => Set<Activity>();
+        public DbSet<Attendance> Attendances => Set<Attendance>();
+        public DbSet<ChildActivity> ChildActivities => Set<ChildActivity>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
