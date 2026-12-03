@@ -431,4 +431,152 @@
 	<data name="Activities.ConfirmDeactivate">
 		<value>هل تريد إيقاف هذا النشاط؟</value>
 	</data>
+
+	<data name="Sessions.SectorRequired" xml:space="preserve">
+  <value>يجب اختيار القطاع</value>
+</data>
+	<data name="Sessions.Opened" xml:space="preserve">
+  <value>تم فتح الجلسة بنجاح</value>
+</data>
+	<data name="Sessions.Completed" xml:space="preserve">
+  <value>تم إنهاء الجلسة بنجاح</value>
+</data>
+	<data name="Sessions.NotFound" xml:space="preserve">
+  <value>الجلسة غير موجودة</value>
+</data>
+	<data name="Sessions.Conflict" xml:space="preserve">
+  <value>لا يمكن تنفيذ العملية بسبب حالة الجلسة الحالية</value>
+</data>
+
+	<data name="Sessions.Title" xml:space="preserve">
+  <value>الجلسات والاجتماعات</value>
+</data>
+	<data name="Sessions.Description" xml:space="preserve">
+  <value>إدارة جلسات القطاعات ومتابعة الاجتماعات</value>
+</data>
+	<data name="Sessions.OpenNew" xml:space="preserve">
+  <value>فتح جلسة جديدة</value>
+</data>
+	<data name="Sessions.ListTitle" xml:space="preserve">
+  <value>سجل الجلسات</value>
+</data>
+	<data name="Sessions.CountSuffix" xml:space="preserve">
+  <value>جلسة</value>
+</data>
+	<data name="Sessions.AllSectors" xml:space="preserve">
+  <value>كل القطاعات</value>
+</data>
+	<data name="Sessions.AllStatuses" xml:space="preserve">
+  <value>كل الحالات</value>
+</data>
+	<data name="Sessions.Sector" xml:space="preserve">
+  <value>القطاع</value>
+</data>
+	<data name="Sessions.Date" xml:space="preserve">
+  <value>التاريخ</value>
+</data>
+	<data name="Sessions.StartedAt" xml:space="preserve">
+  <value>وقت البداية</value>
+</data>
+	<data name="Sessions.Status" xml:space="preserve">
+  <value>الحالة</value>
+</data>
+	<data name="Sessions.NoSessions" xml:space="preserve">
+  <value>لا توجد جلسات حتى الآن</value>
+</data>
+	<data name="Sessions.NoSessionsHint" xml:space="preserve">
+  <value>يمكنك فتح جلسة جديدة للبدء</value>
+</data>
+	<data name="Sessions.ViewDetails" xml:space="preserve">
+  <value>عرض التفاصيل</value>
+</data>
+	<data name="Sessions.OpeningInfo" xml:space="preserve">
+  <value>سيتم تسجيل وقت بداية الجلسة تلقائيًا عند فتحها</value>
+</data>
+	<data name="SessionStatus.Running" xml:space="preserve">
+  <value>جارية</value>
+</data>
+	<data name="SessionStatus.Completed" xml:space="preserve">
+  <value>مكتملة</value>
+</data>
+	<data name="Common.Filter" xml:space="preserve">
+  <value>بحث</value>
+</data>
+
+	<data name="Sessions.DetailsTitle" xml:space="preserve">
+  <value>تفاصيل الجلسة</value>
+</data>
+	<data name="Sessions.DetailsDescription" xml:space="preserve">
+  <value>متابعة بيانات الجلسة ومدتها</value>
+</data>
+	<data name="Sessions.BackToList" xml:space="preserve">
+  <value>العودة إلى الجلسات</value>
+</data>
+	<data name="Sessions.Duration" xml:space="preserve">
+  <value>مدة الجلسة</value>
+</data>
+	<data name="Sessions.CompletedAt" xml:space="preserve">
+  <value>وقت الانتهاء</value>
+</data>
+	<data name="Sessions.TimerServerNote" xml:space="preserve">
+  <value>يتم حساب مدة الجلسة اعتمادًا على توقيت السيرفر</value>
+</data>
+	<data name="Sessions.CompletedInfo" xml:space="preserve">
+  <value>هذه الجلسة مكتملة</value>
+</data>
+
+	<data name="Attendance.Title" xml:space="preserve">
+    <value>كشف الحضور</value>
+</data>
+	<data name="Attendance.Description" xml:space="preserve">
+    <value>قائمة المخدومين وحالة حضورهم في الاجتماع</value>
+</data>
+	<data name="Attendance.Present" xml:space="preserve">
+    <value>حاضر</value>
+</data>
+	<data name="Attendance.Absent" xml:space="preserve">
+    <value>غائب</value>
+</data>
+	<data name="Attendance.NoChildren" xml:space="preserve">
+    <value>لا يوجد مخدومون في هذا القطاع</value>
+</data>
+	<data name="Attendance.NoChildrenHint" xml:space="preserve">
+    <value>أضف مخدومين للقطاع حتى يظهروا في كشف الحضور</value>
+</data>
+	<data name="Attendance.ChildName" xml:space="preserve">
+    <value>اسم المخدوم</value>
+</data>
+	<data name="Attendance.SchoolStage" xml:space="preserve">
+    <value>المرحلة الدراسية</value>
+</data>
+	<data name="Attendance.Status" xml:space="preserve">
+    <value>الحالة</value>
+</data>
+	<data name="Attendance.Points" xml:space="preserve">
+    <value>النقاط</value>
+</data>
+	<data name="Attendance.AttendedAt" xml:space="preserve">
+    <value>وقت التسجيل</value>
+</data>
+	<data name="Attendance.PresentStatus" xml:space="preserve">
+    <value>حاضر</value>
+</data>
+	<data name="Attendance.AbsentStatus" xml:space="preserve">
+    <value>غائب</value>
+</data>
+
+
+	<data name="Attendance.CancelAttendance" xml:space="preserve">
+    <value>إلغاء الحضور</value>
+</data>
+	<data name="Attendance.MarkPresent" xml:space="preserve">
+    <value>تسجيل حضور</value>
+</data>
+
+	<data name="Attendance.MarkedPresent" xml:space="preserve">
+    <value>تم تسجيل الحضور بنجاح</value>
+</data>
+	<data name="Attendance.MarkedAbsent" xml:space="preserve">
+    <value>تم إلغاء الحضور بنجاح</value>
+</data>
 </root>

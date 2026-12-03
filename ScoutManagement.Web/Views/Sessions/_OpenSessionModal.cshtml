@@ -1,0 +1,105 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Application.Stages.DTOs
+@using ScoutManagement.Web
+@using ScoutManagement.Web.Models.Sessions
+
+@model OpenSessionRequest
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    var stages = ViewBag.Stages as IReadOnlyList<StageDto>
+        ?? Array.Empty<StageDto>();
+}
+
+<div class="modal fade"
+     id="openSessionModal"
+     tabindex="-1"
+     aria-labelledby="openSessionModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow">
+
+            <form id="openSessionForm"
+                  asp-controller="Sessions"
+                  asp-action="Open"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title fw-bold" id="openSessionModalLabel">
+                        @Localizer["Sessions.OpenNew"]&ensp;
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="@Localizer["Common.Cancel"]">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+
+                        <label asp-for="StageId" class="form-label fw-semibold">
+                            @Localizer["Sessions.Sector"]
+                        </label>
+
+                        <select asp-for="StageId" class="form-select">
+
+                            <option value="">
+                                @Localizer["Common.Select"]
+                            </option>
+
+                            @foreach (var stage in stages)
+                            {
+                                <option value="@stage.Id">
+                                    @stage.Name
+                                </option>
+                            }
+
+                        </select>
+
+                        <span asp-validation-for="StageId"
+                              class="text-danger small"></span>
+
+                    </div>
+
+                    <div class="alert alert-info mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        @Localizer["Sessions.OpeningInfo"]
+                    </div>
+
+                    <div class="text-danger small mt-2"
+                         data-form-error></div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        @Localizer["Common.Cancel"]
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-play-fill me-1"></i>
+                        @Localizer["Sessions.OpenNew"]
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

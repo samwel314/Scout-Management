@@ -1,0 +1,268 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Application.Sessions.DTOs
+@using ScoutManagement.Application.Stages.DTOs
+@using ScoutManagement.Domain.Entities
+@using ScoutManagement.Web
+
+@model IReadOnlyList<SessionDto>
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Sessions.Title"];
+
+    var stages = ViewBag.Stages as IReadOnlyList<StageDto>
+        ?? Array.Empty<StageDto>();
+
+    Guid? selectedStageId = ViewBag.StageId;
+    SessionStatus? selectedStatus = ViewBag.Status;
+}
+
+<div id="sessionsPage"
+     class="container-fluid"
+     data-operation-failed="@Localizer["OperationFailed"]"
+     data-details-url-template="@Url.Action("Details", "Sessions", new { id = "__id__" })">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-2">
+                @Localizer["Sessions.Title"]
+            </h3>
+
+            <p class="text-muted mb-0">
+                @Localizer["Sessions.Description"]
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#openSessionModal">
+
+            <i class="bi bi-plus-lg me-1"></i>
+            @Localizer["Sessions.OpenNew"]
+
+        </button>
+
+    </div>
+
+    <!-- Sessions Card -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white border-0 py-3">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                <div>
+                    <h6 class="fw-bold mb-1">
+                        @Localizer["Sessions.ListTitle"]
+                    </h6>
+
+                    <span class="text-muted small">
+                        @Model.Count @Localizer["Sessions.CountSuffix"]
+                    </span>
+                </div>
+
+                <!-- Filters -->
+                <form asp-controller="Sessions"
+                      asp-action="Index"
+                      method="get"
+                      class="d-flex flex-wrap gap-2">
+
+                    <select name="stageId" class="form-select">
+                        <option value="">
+                            @Localizer["Sessions.AllSectors"]
+                        </option>
+
+                        @foreach (var stage in stages)
+                        {
+                            if (selectedStageId == stage.Id)
+                            {
+                                <option value="@stage.Id" selected>
+                                    @stage.Name
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@stage.Id">
+                                    @stage.Name
+                                </option>
+                            }
+                        }
+                    </select>
+
+                    <select name="status" class="form-select">
+                        <option value="">
+                            @Localizer["Sessions.AllStatuses"]
+                        </option>
+
+                        @foreach (var item in Enum.GetValues<SessionStatus>())
+                        {
+                            if (selectedStatus == item)
+                            {
+                                <option value="@item" selected>
+                                    @Localizer[$"SessionStatus.{item}"]
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@item">
+                                    @Localizer[$"SessionStatus.{item}"]
+                                </option>
+                            }
+                        }
+                    </select>
+
+                    <button type="submit" class="btn btn-outline-primary">
+                        @Localizer["Common.Filter"]
+                    </button>
+
+                    @if (selectedStageId.HasValue || selectedStatus.HasValue)
+                    {
+                        <a asp-controller="Sessions"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            @Localizer["Common.Clear"]
+                        </a>
+                    }
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Sessions Table -->
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">@Localizer["Sessions.Sector"]</th>
+                        <th scope="col">@Localizer["Sessions.Date"]</th>
+                        <th scope="col">@Localizer["Sessions.StartedAt"]</th>
+                        <th scope="col" class="text-center">
+                            @Localizer["Sessions.Status"]
+                        </th>
+                        <th scope="col" class="text-center">
+                            @Localizer["Actions"]
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+
+                                <div class="text-muted">
+                                    <i class="bi bi-calendar2-x fs-2 d-block mb-2"></i>
+
+                                    <h6 class="fw-bold">
+                                        @Localizer["Sessions.NoSessions"]
+                                    </h6>
+
+                                    <p class="small mb-0">
+                                        @Localizer["Sessions.NoSessionsHint"]
+                                    </p>
+                                </div>
+
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @for (var i = 0; i < Model.Count; i++)
+                        {
+                            var session = Model[i];
+
+                            <tr>
+                                <td>@(i + 1)</td>
+
+                                <td class="fw-semibold">
+                                    @session.StageName
+                                </td>
+
+                                <td>
+                                    @session.SessionDate.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @session.StartedAt.ToString("hh:mm tt")
+                                </td>
+
+                                <td class="text-center">
+                                    @if (session.Status == SessionStatus.Running)
+                                    {
+                                        <span class="badge bg-success-subtle text-success">
+                                            @Localizer[$"SessionStatus.{session.Status}"]
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary">
+                                            @Localizer[$"SessionStatus.{session.Status}"]
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <a asp-controller="Sessions"
+                                       asp-action="Details"
+                                       asp-route-id="@session.Id"
+                                       class="btn btn-sm btn-outline-primary">
+
+                                        <i class="bi bi-eye me-1"></i>
+                                        @Localizer["Sessions.ViewDetails"]
+
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed p-3" id="toastContainer">
+
+    <div id="appToast"
+         class="toast app-toast align-items-center border-0 position-relative"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+        <div class="toast-body text-center" id="appToastMessage"></div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="toast"
+                aria-label="@Localizer["Common.Cancel"]">
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Open Session Modal -->
+@await Html.PartialAsync(
+    "_OpenSessionModal",
+    new ScoutManagement.Web.Models.Sessions.OpenSessionRequest())
+
+@section Scripts {
+    <script src="~/js/features/sessions.js" asp-append-version="true"></script>
+}

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace ScoutManagement.Infrastructure.Settings
+namespace ScoutManagement.Application.Settings
 {
     public sealed class AttendanceSettings
     {

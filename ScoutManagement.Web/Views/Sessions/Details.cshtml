@@ -1,0 +1,347 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Application.Sessions.DTOs
+@using ScoutManagement.Domain.Entities
+@using ScoutManagement.Web
+
+@model SessionDto
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Sessions.DetailsTitle"];
+
+    var isRunning = Model.Status == SessionStatus.Running;
+    var elapsedSeconds = (long)(ViewBag.SessionElapsedSeconds ?? 0L);
+
+    var attendanceRoster =
+        ViewBag.AttendanceRoster as IReadOnlyList<SessionAttendanceDto>
+        ?? Array.Empty<SessionAttendanceDto>();
+
+    var presentCount = attendanceRoster.Count(x => x.IsPresent);
+    var absentCount = attendanceRoster.Count - presentCount;
+}
+
+<div id="sessionDetailsPage"
+     class="container-fluid"
+     data-session-id="@Model.Id"
+     data-attendance-url="@Url.Action("SetAttendance", "Sessions")"
+     data-present-count="@presentCount"
+     data-absent-count="@absentCount"
+     data-present-label="@Localizer["Attendance.Present"]"
+     data-absent-label="@Localizer["Attendance.Absent"]"
+     data-present-status="@Localizer["Attendance.PresentStatus"]"
+     data-absent-status="@Localizer["Attendance.AbsentStatus"]"
+     data-mark-present-label="@Localizer["Attendance.MarkPresent"]"
+     data-cancel-attendance-label="@Localizer["Attendance.CancelAttendance"]"
+     data-operation-failed="@Localizer["OperationFailed"]">
+
+    @Html.AntiForgeryToken()
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-2">
+                @Localizer["Sessions.DetailsTitle"]
+            </h3>
+
+            <p class="text-muted mb-0">
+                @Localizer["Sessions.DetailsDescription"]
+            </p>
+        </div>
+
+        <a asp-controller="Sessions"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-right me-1"></i>
+            @Localizer["Sessions.BackToList"]
+
+        </a>
+
+    </div>
+
+    <!-- Session Overview -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+
+                <div>
+                    <span class="text-muted small">
+                        @Localizer["Sessions.Sector"]
+                    </span>
+
+                    <h4 class="fw-bold mt-1 mb-0">
+                        @Model.StageName
+                    </h4>
+                </div>
+
+                @if (isRunning)
+                {
+                    <span class="badge bg-success-subtle text-success fs-6">
+                        @Localizer["SessionStatus.Running"]
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary-subtle text-secondary fs-6">
+                        @Localizer["SessionStatus.Completed"]
+                    </span>
+                }
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+
+                        <div class="text-muted small mb-2">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            @Localizer["Sessions.Date"]
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.SessionDate.ToString("dddd، dd MMMM yyyy")
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded-3 p-3 h-100">
+
+                        <div class="text-muted small mb-2">
+                            <i class="bi bi-clock me-1"></i>
+                            @Localizer["Sessions.StartedAt"]
+                        </div>
+
+                        <div class="fw-semibold">
+                            @Model.StartedAt.ToString("hh:mm tt")
+                        </div>
+
+                    </div>
+                </div>
+
+                @if (Model.CompletedAt.HasValue)
+                {
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <div class="text-muted small mb-2">
+                                <i class="bi bi-check-circle me-1"></i>
+                                @Localizer["Sessions.CompletedAt"]
+                            </div>
+
+                            <div class="fw-semibold">
+                                @Model.CompletedAt.Value.ToString("hh:mm tt")
+                            </div>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Session Timer -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body text-center py-5">
+
+            <div class="text-muted fw-semibold mb-3">
+                <i class="bi bi-stopwatch me-1"></i>
+                @Localizer["Sessions.Duration"]
+            </div>
+
+            <div id="sessionTimer"
+                 class="fw-bold display-3"
+                 dir="ltr"
+                 data-elapsed-seconds="@elapsedSeconds"
+                 data-is-running="@isRunning.ToString().ToLowerInvariant()">
+
+                00:00:00
+
+            </div>
+
+            @if (isRunning)
+            {
+                <p class="text-muted small mt-3 mb-0">
+                    @Localizer["Sessions.TimerServerNote"]
+                </p>
+            }
+            else
+            {
+                <p class="text-muted small mt-3 mb-0">
+                    @Localizer["Sessions.CompletedInfo"]
+                </p>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- Attendance Section -->
+    <div class="card border-0 shadow-sm mt-4">
+
+        <div class="card-body p-4">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        @Localizer["Attendance.Title"]
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        @Localizer["Attendance.Description"]
+                    </p>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <span id="presentCount"
+                          class="badge bg-success-subtle text-success fs-6">
+                        @Localizer["Attendance.Present"]: @presentCount
+                    </span>
+
+                    <span id="absentCount"
+                          class="badge bg-secondary-subtle text-secondary fs-6">
+                        @Localizer["Attendance.Absent"]: @absentCount
+                    </span>
+
+                </div>
+
+            </div>
+
+            @if (attendanceRoster.Count == 0)
+            {
+                <div class="text-center py-5">
+
+                    <i class="bi bi-people fs-1 text-muted"></i>
+
+                    <h6 class="fw-semibold mt-3">
+                        @Localizer["Attendance.NoChildren"]
+                    </h6>
+
+                    <p class="text-muted small mb-0">
+                        @Localizer["Attendance.NoChildrenHint"]
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>@Localizer["Attendance.ChildName"]</th>
+                                <th>@Localizer["Attendance.SchoolStage"]</th>
+                                <th>@Localizer["Attendance.Status"]</th>
+                                <th>@Localizer["Attendance.Points"]</th>
+                                <th>@Localizer["Attendance.AttendedAt"]</th>
+
+                                @if (isRunning)
+                                {
+                                    <th>@Localizer["Actions"]</th>
+                                }
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (var i = 0; i < attendanceRoster.Count; i++)
+                            {
+                                var child = attendanceRoster[i];
+
+                                <tr data-child-id="@child.ChildId">
+
+                                    <td>@(i + 1)</td>
+
+                                    <td class="fw-semibold">
+                                        @child.ChildName
+                                    </td>
+
+                                    <td>
+                                        @child.SchoolStage
+                                    </td>
+
+                                    <td>
+                                        @if (child.IsPresent)
+                                        {
+                                            <span class="badge bg-success-subtle text-success attendance-status">
+                                                @Localizer["Attendance.PresentStatus"]
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary-subtle text-secondary attendance-status">
+                                                @Localizer["Attendance.AbsentStatus"]
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <span class="attendance-points fw-semibold">
+                                            @(child.PointsAwarded?.ToString() ?? "—")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="attendance-time">
+                                            @(child.AttendedAt?.ToString("hh:mm tt") ?? "—")
+                                        </span>
+                                    </td>
+
+                                    @if (isRunning)
+                                    {
+                                        <td>
+                                            <button type="button"
+                                                    class="btn btn-sm @(child.IsPresent ? "btn-outline-danger" : "btn-outline-success") js-toggle-attendance"
+                                                    data-child-id="@child.ChildId"
+                                                    data-is-present="@child.IsPresent.ToString().ToLowerInvariant()">
+
+                                                @if (child.IsPresent)
+                                                {
+                                                    <i class="bi bi-x-circle me-1"></i>
+                                                    @Localizer["Attendance.CancelAttendance"]
+                                                }
+                                                else
+                                                {
+                                                    <i class="bi bi-check-circle me-1"></i>
+                                                    @Localizer["Attendance.MarkPresent"]
+                                                }
+
+                                            </button>
+                                        </td>
+                                    }
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/features/sessions.js" asp-append-version="true"></script>
+}

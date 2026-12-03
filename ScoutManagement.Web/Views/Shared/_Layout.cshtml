@@ -74,6 +74,9 @@
                 var isStagesActive = currentController == "Stages";
                 var isChildrenActive = currentController == "Children";
                 var isActivitiesActive = currentController == "Activities";
+
+                var isSessionsActive = currentController == "Sessions";
+
             }
             <!-- Navigation -->
             <div class="sidebar-content">
@@ -122,11 +125,12 @@
                     </a>
 
 
-                    <a href="#" class="nav-link disabled"
-                       aria-disabled="true">
+                    <a asp-controller="Sessions"
+                       asp-action="Index"
+                       class="nav-link @(isSessionsActive ? "active" : "")">
+
                         <i class="bi bi-calendar-check"></i>
-                        <span>الاجتماعات</span>
-                        <small>قريباً</small>
+                        <span>الجلسات والاجتماعات</span>
                     </a>
 
           

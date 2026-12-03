@@ -372,4 +372,147 @@
 	<data name="Activities.ConfirmDeactivate">
 		<value>Do you want to deactivate this activity?</value>
 	</data>
+
+	<data name="Sessions.SectorRequired" xml:space="preserve">
+  <value>Please select a sector.</value>
+</data>
+	<data name="Sessions.Opened" xml:space="preserve">
+  <value>Session opened successfully.</value>
+</data>
+	<data name="Sessions.Completed" xml:space="preserve">
+  <value>Session completed successfully.</value>
+</data>
+	<data name="Sessions.NotFound" xml:space="preserve">
+  <value>Session was not found.</value>
+</data>
+	<data name="Sessions.Conflict" xml:space="preserve">
+  <value>The operation conflicts with the current session state.</value>
+</data>
+
+	<data name="Sessions.Title" xml:space="preserve">
+  <value>Sessions &amp; Meetings</value>
+</data>
+	<data name="Sessions.Description" xml:space="preserve">
+  <value>Manage sector sessions and track meetings</value>
+</data>
+	<data name="Sessions.OpenNew" xml:space="preserve">
+  <value>Open New Session</value>
+</data>
+	<data name="Sessions.ListTitle" xml:space="preserve">
+  <value>Sessions History</value>
+</data>
+	<data name="Sessions.CountSuffix" xml:space="preserve">
+  <value>sessions</value>
+</data>
+	<data name="Sessions.AllSectors" xml:space="preserve">
+  <value>All Sectors</value>
+</data>
+	<data name="Sessions.AllStatuses" xml:space="preserve">
+  <value>All Statuses</value>
+</data>
+	<data name="Sessions.Sector" xml:space="preserve">
+  <value>Sector</value>
+</data>
+	<data name="Sessions.Date" xml:space="preserve">
+  <value>Date</value>
+</data>
+	<data name="Sessions.StartedAt" xml:space="preserve">
+  <value>Start Time</value>
+</data>
+	<data name="Sessions.Status" xml:space="preserve">
+  <value>Status</value>
+</data>
+	<data name="Sessions.NoSessions" xml:space="preserve">
+  <value>No sessions yet</value>
+</data>
+	<data name="Sessions.NoSessionsHint" xml:space="preserve">
+  <value>You can open a new session to get started</value>
+</data>
+	<data name="Sessions.ViewDetails" xml:space="preserve">
+  <value>View Details</value>
+</data>
+	<data name="Sessions.OpeningInfo" xml:space="preserve">
+  <value>The session start time will be recorded automatically when opened</value>
+</data>
+	<data name="SessionStatus.Running" xml:space="preserve">
+  <value>Running</value>
+</data>
+	<data name="SessionStatus.Completed" xml:space="preserve">
+  <value>Completed</value>
+</data>
+
+	<data name="Sessions.DetailsTitle" xml:space="preserve">
+  <value>Session Details</value>
+</data>
+	<data name="Sessions.DetailsDescription" xml:space="preserve">
+  <value>View session information and duration</value>
+</data>
+	<data name="Sessions.BackToList" xml:space="preserve">
+  <value>Back to Sessions</value>
+</data>
+	<data name="Sessions.Duration" xml:space="preserve">
+  <value>Session Duration</value>
+</data>
+	<data name="Sessions.CompletedAt" xml:space="preserve">
+  <value>Completion Time</value>
+</data>
+	<data name="Sessions.TimerServerNote" xml:space="preserve">
+  <value>Session duration is calculated using server time</value>
+</data>
+	<data name="Sessions.CompletedInfo" xml:space="preserve">
+  <value>This session has been completed</value>
+</data>
+
+	<data name="Attendance.Title" xml:space="preserve">
+    <value>Attendance Register</value>
+</data>
+	<data name="Attendance.Description" xml:space="preserve">
+    <value>Children and their attendance status for this session</value>
+</data>
+	<data name="Attendance.Present" xml:space="preserve">
+    <value>Present</value>
+</data>
+	<data name="Attendance.Absent" xml:space="preserve">
+    <value>Absent</value>
+</data>
+	<data name="Attendance.NoChildren" xml:space="preserve">
+    <value>No children in this sector</value>
+</data>
+	<data name="Attendance.NoChildrenHint" xml:space="preserve">
+    <value>Add children to this sector to display them here</value>
+</data>
+	<data name="Attendance.ChildName" xml:space="preserve">
+    <value>Child Name</value>
+</data>
+	<data name="Attendance.SchoolStage" xml:space="preserve">
+    <value>School Stage</value>
+</data>
+	<data name="Attendance.Status" xml:space="preserve">
+    <value>Status</value>
+</data>
+	<data name="Attendance.Points" xml:space="preserve">
+    <value>Points</value>
+</data>
+	<data name="Attendance.AttendedAt" xml:space="preserve">
+    <value>Recorded At</value>
+</data>
+	<data name="Attendance.PresentStatus" xml:space="preserve">
+    <value>Present</value>
+</data>
+	<data name="Attendance.AbsentStatus" xml:space="preserve">
+    <value>Absent</value>
+</data>
+	<data name="Attendance.CancelAttendance" xml:space="preserve">
+    <value>Cancel Attendance</value>
+</data>
+	<data name="Attendance.MarkPresent" xml:space="preserve">
+    <value>Mark Present</value>
+</data>
+
+	<data name="Attendance.MarkedPresent" xml:space="preserve">
+    <value>Attendance recorded successfully</value>
+</data>
+	<data name="Attendance.MarkedAbsent" xml:space="preserve">
+    <value>Attendance cancelled successfully</value>
+</data>
 </root>
