@@ -270,4 +270,106 @@
 	<data name="SchoolStage.University">
 		<value>University</value>
 	</data>
+
+	<data name="Activities.NameRequired">
+		<value>Activity name is required.</value>
+	</data>
+	<data name="Activities.NameMaxLength">
+		<value>Activity name must not exceed 100 characters.</value>
+	</data>
+	<data name="Activities.PointsRange">
+		<value>Points must be greater than zero.</value>
+	</data>
+
+	<data name="Activities.NameRequired" xml:space="preserve">
+  <value>Activity name is required.</value>
+</data>
+	<data name="Activities.NameMaxLength" xml:space="preserve">
+  <value>Activity name must not exceed 100 characters.</value>
+</data>
+	<data name="Activities.PointsRange" xml:space="preserve">
+  <value>Points must be greater than zero.</value>
+</data>
+	<data name="ActivityCreated" xml:space="preserve">
+  <value>Activity created successfully.</value>
+</data>
+	<data name="ActivityUpdated" xml:space="preserve">
+  <value>Activity updated successfully.</value>
+</data>
+	<data name="ActivityActivated" xml:space="preserve">
+  <value>Activity activated successfully.</value>
+</data>
+	<data name="ActivityDeactivated" xml:space="preserve">
+  <value>Activity deactivated successfully.</value>
+</data>
+	<data name="ActivityNotFound" xml:space="preserve">
+  <value>Activity was not found.</value>
+</data>
+	<data name="ActivityAlreadyExists" xml:space="preserve">
+  <value>An activity with the same name already exists.</value>
+</data>
+
+	<data name="Activities.Title">
+		<value>Activity Management</value>
+	</data>
+	<data name="Activities.Description">
+		<value>Manage activities and their assigned points.</value>
+	</data>
+	<data name="Activities.AddNew">
+		<value>Add Activity</value>
+	</data>
+	<data name="Activities.Edit">
+		<value>Edit Activity</value>
+	</data>
+	<data name="Activities.ListTitle">
+		<value>Activities List</value>
+	</data>
+	<data name="Activities.CountSuffix">
+		<value>activities</value>
+	</data>
+	<data name="Activities.All">
+		<value>All</value>
+	</data>
+	<data name="Activities.Active">
+		<value>Active</value>
+	</data>
+	<data name="Activities.Inactive">
+		<value>Inactive</value>
+	</data>
+	<data name="Activities.Name">
+		<value>Activity Name</value>
+	</data>
+	<data name="Activities.Points">
+		<value>Points</value>
+	</data>
+	<data name="Activities.PointsSuffix">
+		<value>points</value>
+	</data>
+	<data name="Activities.Status">
+		<value>Status</value>
+	</data>
+	<data name="Activities.Activate">
+		<value>Activate</value>
+	</data>
+	<data name="Activities.Deactivate">
+		<value>Deactivate</value>
+	</data>
+	<data name="Activities.NoActivities">
+		<value>No activities found</value>
+	</data>
+	<data name="Activities.NoActivitiesHint">
+		<value>Start by adding the first activity.</value>
+	</data>
+	<data name="Activities.NamePlaceholder">
+		<value>Enter activity name</value>
+	</data>
+	<data name="Activities.PointsPlaceholder">
+		<value>Enter points</value>
+	</data>
+	<data name="Activities.ConfirmActivate">
+		<value>Do you want to activate this activity?</value>
+	</data>
+	<data name="Activities.ConfirmDeactivate">
+		<value>Do you want to deactivate this activity?</value>
+	</data>
 </root>

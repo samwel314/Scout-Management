@@ -330,4 +330,105 @@
 	<data name="Children.DateOfBirthFuture">
 		<value>يجب إدخال تاريخ ميلاد صحيح.</value>
 	</data>
+	<data name="Activities.NameRequired">
+		<value>اسم النشاط مطلوب.</value>
+	</data>
+	<data name="Activities.NameMaxLength">
+		<value>اسم النشاط يجب ألا يزيد عن 100 حرف.</value>
+	</data>
+	<data name="Activities.PointsRange">
+		<value>النقاط يجب أن تكون أكبر من صفر.</value>
+	</data>
+
+	<data name="Activities.NameRequired" xml:space="preserve">
+  <value>اسم النشاط مطلوب.</value>
+</data>
+	<data name="Activities.NameMaxLength" xml:space="preserve">
+  <value>اسم النشاط يجب ألا يزيد عن 100 حرف.</value>
+</data>
+	<data name="Activities.PointsRange" xml:space="preserve">
+  <value>النقاط يجب أن تكون أكبر من صفر.</value>
+</data>
+	<data name="ActivityCreated" xml:space="preserve">
+  <value>تمت إضافة النشاط بنجاح.</value>
+</data>
+	<data name="ActivityUpdated" xml:space="preserve">
+  <value>تم تعديل النشاط بنجاح.</value>
+</data>
+	<data name="ActivityActivated" xml:space="preserve">
+  <value>تم تفعيل النشاط بنجاح.</value>
+</data>
+	<data name="ActivityDeactivated" xml:space="preserve">
+  <value>تم إيقاف النشاط بنجاح.</value>
+</data>
+	<data name="ActivityNotFound" xml:space="preserve">
+  <value>النشاط غير موجود.</value>
+</data>
+	<data name="ActivityAlreadyExists" xml:space="preserve">
+  <value>يوجد نشاط آخر بنفس الاسم.</value>
+</data>
+
+	<data name="Activities.Title">
+		<value>إدارة الأنشطة</value>
+	</data>
+	<data name="Activities.Description">
+		<value>إدارة الأنشطة والنقاط المخصصة لكل نشاط.</value>
+	</data>
+	<data name="Activities.AddNew">
+		<value>إضافة نشاط</value>
+	</data>
+	<data name="Activities.Edit">
+		<value>تعديل النشاط</value>
+	</data>
+	<data name="Activities.ListTitle">
+		<value>قائمة الأنشطة</value>
+	</data>
+	<data name="Activities.CountSuffix">
+		<value>نشاط</value>
+	</data>
+	<data name="Activities.All">
+		<value>الكل</value>
+	</data>
+	<data name="Activities.Active">
+		<value>نشط</value>
+	</data>
+	<data name="Activities.Inactive">
+		<value>غير نشط</value>
+	</data>
+	<data name="Activities.Name">
+		<value>اسم النشاط</value>
+	</data>
+	<data name="Activities.Points">
+		<value>النقاط</value>
+	</data>
+	<data name="Activities.PointsSuffix">
+		<value>نقطة</value>
+	</data>
+	<data name="Activities.Status">
+		<value>الحالة</value>
+	</data>
+	<data name="Activities.Activate">
+		<value>تفعيل</value>
+	</data>
+	<data name="Activities.Deactivate">
+		<value>إيقاف</value>
+	</data>
+	<data name="Activities.NoActivities">
+		<value>لا توجد أنشطة</value>
+	</data>
+	<data name="Activities.NoActivitiesHint">
+		<value>ابدأ بإضافة أول نشاط للمجموعة.</value>
+	</data>
+	<data name="Activities.NamePlaceholder">
+		<value>أدخل اسم النشاط</value>
+	</data>
+	<data name="Activities.PointsPlaceholder">
+		<value>أدخل عدد النقاط</value>
+	</data>
+	<data name="Activities.ConfirmActivate">
+		<value>هل تريد تفعيل هذا النشاط؟</value>
+	</data>
+	<data name="Activities.ConfirmDeactivate">
+		<value>هل تريد إيقاف هذا النشاط؟</value>
+	</data>
 </root>

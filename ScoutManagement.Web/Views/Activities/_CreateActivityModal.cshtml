@@ -1,0 +1,87 @@
+﻿@using Microsoft.Extensions.Localization
+@using ScoutManagement.Web.Models.Activities
+@using ScoutManagement.Web
+
+@model CreateActivityRequest
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="modal fade"
+     id="createActivityModal"
+     tabindex="-1"
+     aria-labelledby="createActivityModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="createActivityModalLabel">
+                    @Localizer["Activities.AddNew"] &ensp;
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="@Localizer["Cancel"]">
+                </button>
+            </div>
+
+            <form id="createActivityForm"
+                  asp-controller="Activities"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold">
+                            @Localizer["Activities.Name"]
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="@Localizer["Activities.NamePlaceholder"]"
+                               autocomplete="off" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Points" class="form-label fw-semibold">
+                            @Localizer["Activities.Points"]
+                        </label>
+
+                        <input asp-for="Points"
+                               type="number"
+                               min="1"
+                               class="form-control"
+                               placeholder="@Localizer["Activities.PointsPlaceholder"]" />
+
+                        <span asp-validation-for="Points"
+                              class="text-danger small">
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        @Localizer["Cancel"]
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        @Localizer["Save"]
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

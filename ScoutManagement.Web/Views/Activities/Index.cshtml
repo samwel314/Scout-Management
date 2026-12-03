@@ -1,0 +1,240 @@
+﻿
+@using Microsoft.Extensions.Localization
+@using ScoutManagement.Application.Activities.DTOs
+@using ScoutManagement.Web
+
+@model IReadOnlyList<ActivityDto>
+
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Activities.Title"];
+
+    bool? currentFilter = ViewBag.IsActive as bool?;
+}
+
+<div id="activitiesPage"
+     class="container-fluid"
+     data-operation-failed="@Localizer["OperationFailed"]"
+     data-current-filter="@(currentFilter?.ToString().ToLowerInvariant() ?? "all")"
+     data-update-url-template="@Url.Action("Update", "Activities", new { id = "__id__" })"
+     data-set-active-url="@Url.Action("SetActive", "Activities")"
+     data-points-suffix="@Localizer["Activities.PointsSuffix"]"
+
+     data-empty-message="@Localizer["Activities.NoActivities"]">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-2">
+                @Localizer["Activities.Title"]
+            </h3>
+
+            <p class="text-muted mb-0">
+                @Localizer["Activities.Description"]
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#createActivityModal">
+
+            <i class="bi bi-plus-lg me-1"></i>
+            @Localizer["Activities.AddNew"]
+        </button>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white border-0 py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+                <div>
+                    <h6 class="fw-bold mb-1">
+                        @Localizer["Activities.ListTitle"]
+                    </h6>
+
+    <span class="text-muted small"
+      id="activitiesCount"
+      data-count="@Model.Count"
+      data-suffix="@Localizer["Activities.CountSuffix"]">
+    @Model.Count @Localizer["Activities.CountSuffix"]
+</span>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+
+                    <a asp-action="Index"
+                       class="btn btn-sm @(currentFilter is null ? "btn-primary" : "btn-outline-secondary")">
+                        @Localizer["Activities.All"]
+                    </a>
+
+                    <a asp-action="Index"
+                       asp-route-isActive="true"
+                       class="btn btn-sm @(currentFilter == true ? "btn-primary" : "btn-outline-secondary")">
+                        @Localizer["Activities.Active"]
+                    </a>
+
+                    <a asp-action="Index"
+                       asp-route-isActive="false"
+                       class="btn btn-sm @(currentFilter == false ? "btn-primary" : "btn-outline-secondary")">
+                        @Localizer["Activities.Inactive"]
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">@Localizer["Activities.Name"]</th>
+                        <th scope="col" class="text-center">
+                            @Localizer["Activities.Points"]
+                        </th>
+                        <th scope="col" class="text-center">
+                            @Localizer["Activities.Status"]
+                        </th>
+                        <th scope="col" class="text-center">
+                            @Localizer["Actions"]
+                        </th>
+                    </tr>
+                </thead>
+
+<tbody id="activitiesTableBody"
+       data-edit-label="@Localizer["Edit"]"
+       data-activate-label="@Localizer["Activities.Activate"]"
+       data-deactivate-label="@Localizer["Activities.Deactivate"]"
+       data-active-label="@Localizer["Activities.Active"]"
+       data-inactive-label="@Localizer["Activities.Inactive"]">
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr id="emptyActivitiesMessage">
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-muted">
+                                    <i class="bi bi-award fs-2 d-block mb-2"></i>
+
+                                    <h6 class="fw-bold">
+                                        @Localizer["Activities.NoActivities"]
+                                    </h6>
+
+                                    <p class="small mb-0">
+                                        @Localizer["Activities.NoActivitiesHint"]
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @for (var i = 0; i < Model.Count; i++)
+                        {
+                            var activity = Model[i];
+
+                            <tr data-activity-id="@activity.Id"
+                                data-activity-name="@activity.Name"
+                                data-activity-points="@activity.Points"
+                                data-activity-active="@activity.IsActive">
+
+                                <td>@(i + 1)</td>
+
+                                <td class="fw-semibold activity-name">
+                                    @activity.Name
+                                </td>
+
+                   <td class="text-center">
+    <span class="badge bg-light text-dark activity-points">
+        @activity.Points @Localizer["Activities.PointsSuffix"]
+    </span>
+</td>
+
+                                <td class="text-center">
+                                    @if (activity.IsActive)
+                                    {
+                                        <span class="badge bg-success-subtle text-success activity-status">
+                                            @Localizer["Activities.Active"]
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary activity-status">
+                                            @Localizer["Activities.Inactive"]
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary edit-activity-btn"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editActivityModal"
+                                                data-activity-id="@activity.Id">
+
+                                            <i class="bi bi-pencil-square"></i>
+                                            @Localizer["Edit"]
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-sm @(activity.IsActive ? "btn-outline-danger" : "btn-outline-success") toggle-activity-btn"
+                                                data-activity-id="@activity.Id"
+                                                data-is-active="@activity.IsActive">
+
+                                            @if (activity.IsActive)
+                                            {
+                                                <i class="bi bi-pause-circle"></i>
+                                                @Localizer["Activities.Deactivate"]
+                                            }
+                                            else
+                                            {
+                                                <i class="bi bi-play-circle"></i>
+                                                @Localizer["Activities.Activate"]
+                                            }
+                                        </button>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed p-3" id="toastContainer">
+    <div id="appToast"
+         class="toast app-toast align-items-center border-0 position-relative"
+         role="alert"
+         aria-live="assertive"
+         aria-atomic="true">
+
+        <div class="toast-body text-center" id="appToastMessage"></div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="toast"
+                aria-label="@Localizer["Cancel"]">
+        </button>
+    </div>
+</div>
+
+@await Html.PartialAsync(
+    "_CreateActivityModal",
+    new ScoutManagement.Web.Models.Activities.CreateActivityRequest())
+
+@await Html.PartialAsync(
+    "_EditActivityModal",
+    new ScoutManagement.Web.Models.Activities.UpdateActivityRequest())
+
+@section Scripts {
+    <script src="~/js/features/activities.js"
+            asp-append-version="true"></script>
+}

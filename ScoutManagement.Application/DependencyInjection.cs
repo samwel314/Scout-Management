@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using ScoutManagement.Application.Activities.Interfaces;
+using ScoutManagement.Application.Activities.Services;
 using ScoutManagement.Application.Children.Interfaces;
 using ScoutManagement.Application.Children.Services;
 using ScoutManagement.Application.Stages.Interfaces;
@@ -14,6 +16,7 @@ namespace ScoutManagement.Application
         {
             services.AddScoped<IStageService, StageService>();
             services.AddScoped<IChildService, ChildService>();
+            services.AddScoped<IActivityService, ActivityService>();
             return services;
         }
     }
